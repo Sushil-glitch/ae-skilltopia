@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowUpRight, ChevronLeft, ChevronRight, GraduationCap, Pause, Play, X } from 'lucide-react'
+import { ArrowUpRight, GraduationCap, X } from 'lucide-react'
 import { useReducedMotion } from 'motion/react'
 import { useSmooth } from '../lib/smooth'
 import './hero.css'
@@ -134,13 +134,11 @@ export function Hero({ ready }: { ready: boolean }) {
   const { scrollTo } = useSmooth()
   const reduce = useReducedMotion() ?? false
   const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
   const [modal, setModal] = useState<CardItem | null>(null)
   const [intro, setIntro] = useState(true)
   const swipeX = useRef<number | null>(null)
 
   const n = CARDS.length
-  const card = CARDS[active]
 
   const prev = () => setActive((i) => (i - 1 + n) % n)
   const next = () => setActive((i) => (i + 1) % n)
@@ -151,10 +149,10 @@ export function Hero({ ready }: { ready: boolean }) {
   }, [])
 
   useEffect(() => {
-    if (!ready || paused || modal || reduce) return
+    if (!ready || modal || reduce) return
     const id = setInterval(() => setActive((i) => (i + 1) % n), AUTO_MS)
     return () => clearInterval(id)
-  }, [ready, paused, modal, reduce, n, active])
+  }, [ready, modal, reduce, n, active])
 
   useEffect(() => {
     if (!modal) return
@@ -263,55 +261,6 @@ export function Hero({ ready }: { ready: boolean }) {
             </button>
           )
         })}
-      </div>
-
-      <div className="sk-bar" style={{ '--ap': `${AUTO_MS}ms` } as React.CSSProperties}>
-        <div key={active} className={`sk-bar__progress ${paused || modal || reduce ? 'is-paused' : ''}`} />
-        <div key={`t-${active}`} className="sk-bar__title">
-          <span className="sk-tag">{card.tag}</span>
-          <strong>{card.name}</strong>
-        </div>
-
-        <div className="sk-bar__desc">
-          <p key={`d-${active}`}>{card.blurb}</p>
-          <div className="sk-ctrl">
-            <button type="button" onClick={prev} aria-label="Previous stage">
-              <ChevronLeft size={16} />
-            </button>
-            <button type="button" onClick={() => setPaused((p) => !p)} aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}>
-              {paused ? <Play size={14} /> : <Pause size={14} />}
-            </button>
-            <button type="button" onClick={next} aria-label="Next stage">
-              <ChevronRight size={16} />
-            </button>
-            <span className="sk-ctrl__count">
-              <b>{card.num}</b> / 0{n}
-            </span>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          className="sk-tile"
-          style={
-            {
-              '--c1': card.colors.c1,
-              '--c2': card.colors.c2,
-              '--c3': card.colors.c3,
-            } as React.CSSProperties
-          }
-          onClick={() => setModal(card)}
-        >
-          <div key={`tile-${active}`} className="sk-tile__art">
-            <img src={card.image} alt="" />
-          </div>
-          <span className="sk-tile__label">
-            Stage details
-            <span className="sk-btn__ic" aria-hidden>
-              <ArrowUpRight size={16} />
-            </span>
-          </span>
-        </button>
       </div>
 
       {modal && (

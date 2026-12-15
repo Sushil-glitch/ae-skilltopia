@@ -18,7 +18,7 @@
 
   --sk-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --sk-nav: clamp(84px, 6.9vw, 132px);
-  --sk-bar: clamp(128px, 19svh, 190px);
+  --sk-bar: 0px;
   --sk-fs: clamp(2.6rem, 4.2vw, 5.2rem);
   --sk-hero-h: max(100svh, 640px);
   --sk-stage-h: calc(var(--sk-hero-h) - var(--sk-bar));
@@ -676,7 +676,7 @@
 @media (max-width: 820px) {
   .sk-hero {
     --sk-nav: 84px;
-    --sk-bar: 150px;
+    --sk-bar: 0px;
     --sk-fs: clamp(2.3rem, 10vw, 3.4rem);
     --sk-room-m: calc(var(--sk-stage-h) - var(--sk-nav) - 8px - var(--sk-fs) * 2.92 - 16px - 42px - 24px);
   }
