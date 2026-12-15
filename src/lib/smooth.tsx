@@ -22,7 +22,7 @@ export function SmoothScroll({ children, locked }: { children: ReactNode; locked
       wheelMultiplier: 1.05,
       touchMultiplier: 1.25,
       syncTouch: true,
-      anchors: { offset: -72 },
+      anchors: false,
     })
     ref.current = lenis
     lenis.on('scroll', ScrollTrigger.update)
@@ -50,11 +50,36 @@ export function SmoothScroll({ children, locked }: { children: ReactNode; locked
   const scrollTo = useCallback((target: string | number, offset = -72) => {
     const l = ref.current
     const el = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : null
-    if (l) l.scrollTo(el ?? (target as number), { offset, duration: 1.4 })
-    else if (el) el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
-    else if (typeof target === 'number') window.scrollTo({ top: target })
+    if (l) {
+      l.scrollTo(el ?? (target as number), { offset, immediate: true })
+      ScrollTrigger.update()
+    } else if (el) {
+      el.scrollIntoView({ behavior: 'auto' })
+    } else if (typeof target === 'number') {
+      window.scrollTo({ top: target, behavior: 'auto' })
+    }
     if (el && typeof target === 'string') history.replaceState(null, '', target)
   }, [])
+
+  useEffect(() => {
+    const onAnchor = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"]')
+      const href = a?.getAttribute('href')
+      if (!href || href === '#') return
+      if (href === '#top') {
+        e.preventDefault()
+        scrollTo(0)
+        return
+      }
+      const el = document.querySelector<HTMLElement>(href)
+      if (el) {
+        e.preventDefault()
+        scrollTo(href)
+      }
+    }
+    document.addEventListener('click', onAnchor)
+    return () => document.removeEventListener('click', onAnchor)
+  }, [scrollTo])
 
   return <SmoothCtx.Provider value={{ scrollTo, lenis: () => ref.current }}>{children}</SmoothCtx.Provider>
 }
