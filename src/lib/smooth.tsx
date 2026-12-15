@@ -17,10 +17,11 @@ export function SmoothScroll({ children, locked }: { children: ReactNode; locked
   useEffect(() => {
     if (prefersReducedMotion()) return
     const lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.075,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.3,
+      wheelMultiplier: 1.05,
+      touchMultiplier: 1.25,
+      syncTouch: true,
       anchors: { offset: -72 },
     })
     ref.current = lenis

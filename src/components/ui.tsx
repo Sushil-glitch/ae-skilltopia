@@ -146,9 +146,17 @@ export function Mascot({ className = '', alt = 'Skilltopia student mascot' }: { 
 export function LogoMark({ size = 30 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden>
-      <rect width="64" height="64" rx="18" fill="currentColor" opacity="0.12" />
-      <path d="M22 24a10 10 0 1 1 14 9c-3 1.4-4 3-4 6" fill="none" stroke="#C9A45C" strokeWidth="6" strokeLinecap="round" />
-      <circle cx="32" cy="48" r="3.6" fill="#C9A45C" />
+      <defs>
+        <linearGradient id="sk-logo-g" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#ECD49A" />
+          <stop offset="0.55" stopColor="#C9A45C" />
+          <stop offset="1" stopColor="#8F6D33" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="18" fill="#29243F" />
+      <rect x="4" y="4" width="56" height="56" rx="14" fill="none" stroke="url(#sk-logo-g)" strokeWidth="1.6" strokeOpacity="0.45" />
+      <path d="M32 13L36.8 27.2L51 32L36.8 36.8L32 51L27.2 36.8L13 32L27.2 27.2Z" fill="url(#sk-logo-g)" />
+      <circle cx="32" cy="32" r="4.2" fill="#17132B" />
     </svg>
   )
 }
