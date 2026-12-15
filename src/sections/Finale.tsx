@@ -77,18 +77,10 @@ export function Footer() {
       copiedLabel="copied! talk soon"
       note="*an educational initiative for schools — built to spark curiosity."
       socials={[]}
-      stickers={[
-        { kind: 'burst', text: 'quiz!' },
-        'smiley',
-        'heart',
-        'daisy',
-        { kind: 'bubble', text: 'hi!' },
-        'bolt',
-      ]}
+      stickers={[]}
       credits={[
         { role: 'initiative', name: 'skilltopia for schools' },
         { role: 'format', name: 'written & stage rounds' },
-        { role: 'stickers', name: 'drag, throw & double-click' },
       ]}
       height="86svh"
       wordmarkMaxHeight="42svh"
