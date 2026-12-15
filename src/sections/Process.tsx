@@ -20,7 +20,7 @@ export function Process() {
         </div>
 
         <div ref={ref} className="relative mt-16 md:mt-24">
-          <svg viewBox="0 0 40 1000" preserveAspectRatio="none" className="absolute bottom-0 left-[22px] top-0 h-full w-10 -translate-x-1/2 md:left-1/2" aria-hidden>
+          <svg viewBox="0 0 40 1000" preserveAspectRatio="none" className="absolute bottom-24 left-[22px] top-[26px] w-10 -translate-x-1/2 md:bottom-[6.25rem] md:left-1/2" aria-hidden>
             <path d={WAVE} fill="none" stroke="#503477" strokeOpacity="0.12" strokeWidth="2" vectorEffect="non-scaling-stroke" />
             <motion.path d={WAVE} fill="none" stroke="#C9A45C" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" style={{ pathLength: draw }} />
           </svg>
