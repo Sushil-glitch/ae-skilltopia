@@ -6,7 +6,7 @@ import { Eyebrow, MaskWords } from '../components/ui'
 type Aud = 'students' | 'schools'
 const THEMES = [
   'bg-royal text-ivory',
-  'bg-gold text-ink',
+  'bg-gold text-ivory',
   'bg-lavender text-violet',
   'bg-ivory text-violet',
 ]
@@ -58,7 +58,7 @@ export function Benefits() {
                 aria-selected={aud === k}
                 aria-controls="benefit-cards"
                 onClick={() => setAud(k)}
-                className={`relative flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${aud === k ? 'text-ink' : 'text-ivory/70 hover:text-ivory'}`}
+                className={`relative flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${aud === k ? 'text-ivory' : 'text-ivory/70 hover:text-ivory'}`}
               >
                 {aud === k && <motion.span layoutId="aud-pill" className="absolute inset-0 rounded-full bg-gold" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
                 <span className="relative">{label}</span>

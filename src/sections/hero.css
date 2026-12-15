@@ -3,15 +3,15 @@
    ────────────────────────────────────────────────────────────── */
 .sk-hero,
 .sk-modal {
-  --sk-bg: #0d1624;
-  --sk-gold: #c8a96e;
-  --sk-gold-2: #e6d3ad;
-  --sk-ivory: #f8f7f4;
-  --sk-ink: #142238;
-  --sk-ink-2: #223554;
-  --sk-lilac: #ebe9e4;
-  --sk-lilac-ink: #1d3252;
-  --sk-muted: rgba(248, 247, 244, 0.72);
+  --sk-bg: #0f1b3d;
+  --sk-gold: #e02e2b;
+  --sk-gold-2: #f26854;
+  --sk-ivory: #faf9f6;
+  --sk-ink: #14234f;
+  --sk-ink-2: #16275a;
+  --sk-lilac: #eae8e1;
+  --sk-lilac-ink: #16275a;
+  --sk-muted: rgba(250, 249, 246, 0.74);
 
   --sk-display: var(--font-display, "Fraunces Variable", Georgia, serif);
   --sk-body: var(--font-sans, "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif);
@@ -36,9 +36,9 @@
   color: var(--sk-ivory);
   font-family: var(--sk-body);
   background:
-    radial-gradient(55% 60% at 72% 58%, rgba(44, 74, 117, 0.32), transparent 70%),
-    radial-gradient(40% 40% at 8% 8%, rgba(200, 169, 110, 0.08), transparent 70%),
-    repeating-linear-gradient(to bottom, transparent 0 65px, rgba(248, 247, 244, 0.035) 65px 66px),
+    radial-gradient(55% 60% at 72% 58%, rgba(22, 39, 90, 0.45), transparent 70%),
+    radial-gradient(40% 40% at 8% 8%, rgba(224, 46, 43, 0.08), transparent 70%),
+    repeating-linear-gradient(to bottom, transparent 0 65px, rgba(250, 249, 246, 0.035) 65px 66px),
     var(--sk-bg);
 }
 
@@ -90,7 +90,7 @@
   font-style: italic;
   font-weight: 650;
   padding-right: 0.08em;
-  background: linear-gradient(100deg, #a6874e 0%, #e6d3ad 55%, #c8a96e 100%);
+  background: linear-gradient(100deg, #e02e2b 0%, #f26854 55%, #e04b28 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -255,7 +255,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(13, 22, 36, 0.72) 0%, rgba(13, 22, 36, 0.25) 45%, rgba(13, 22, 36, 0.78) 100%);
+  background: linear-gradient(to bottom, rgba(15, 27, 61, 0.72) 0%, rgba(15, 27, 61, 0.25) 45%, rgba(15, 27, 61, 0.78) 100%);
 }
 .sk-card__emblem {
   position: absolute;

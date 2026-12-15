@@ -22,8 +22,8 @@ export function Process() {
         <div ref={ref} className="relative mt-12 md:mt-16">
           <div className="pointer-events-none absolute bottom-24 left-[22px] top-[26px] w-10 -translate-x-1/2 md:bottom-[6.75rem] md:left-1/2" aria-hidden>
             <svg viewBox="0 0 40 1000" preserveAspectRatio="none" className="h-full w-full">
-              <path d={WAVE} fill="none" stroke="#1d3252" strokeOpacity="0.14" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-              <motion.path d={WAVE} fill="none" stroke="#c8a96e" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" style={{ pathLength: draw }} />
+              <path d={WAVE} fill="none" stroke="#16275a" strokeOpacity="0.14" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+              <motion.path d={WAVE} fill="none" stroke="#e02e2b" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" style={{ pathLength: draw }} />
             </svg>
           </div>
 
@@ -34,8 +34,8 @@ export function Process() {
                 <li key={s.title} className={`relative grid pl-16 md:grid-cols-2 md:pl-0 ${right ? '' : ''}`}>
                   <motion.span
                     className="absolute left-[22px] top-1 z-10 grid h-11 w-11 -translate-x-1/2 place-items-center rounded-full border-2 border-gold bg-ivory text-sm font-bold text-royal md:left-1/2"
-                    initial={{ scale: 0.4, backgroundColor: '#f8f7f4' }}
-                    whileInView={{ scale: 1, backgroundColor: '#c8a96e' }}
+                    initial={{ scale: 0.4, backgroundColor: '#faf9f6', color: '#16275a' }}
+                    whileInView={{ scale: 1, backgroundColor: '#e02e2b', color: '#faf9f6' }}
                     viewport={{ once: true, margin: '0px 0px -40% 0px' }}
                     transition={{ type: 'spring', stiffness: 260, damping: 16 }}
                   >

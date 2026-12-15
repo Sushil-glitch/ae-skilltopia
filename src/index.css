@@ -4,15 +4,15 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #0d1624;
-  --color-violet: #142238;
-  --color-royal: #1d3252;
-  --color-plum: #2c4a75;
-  --color-gold: #c8a96e;
-  --color-gold-soft: #e6d3ad;
-  --color-ivory: #f8f7f4;
-  --color-lavender: #ebe9e4;
-  --color-mist: #b2bfd0;
+  --color-ink: #0f1b3d;
+  --color-violet: #14234f;
+  --color-royal: #16275a;
+  --color-plum: #1f3473;
+  --color-gold: #e02e2b;
+  --color-gold-soft: #f26854;
+  --color-ivory: #faf9f6;
+  --color-lavender: #eae8e1;
+  --color-mist: #c2cce0;
 
   --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
   --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
@@ -40,7 +40,7 @@
   }
   ::selection {
     background: var(--color-gold);
-    color: var(--color-ink);
+    color: var(--color-ivory);
   }
   :focus-visible {
     outline: 2px solid var(--color-gold);
@@ -75,7 +75,7 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .gold-text {
-    background: linear-gradient(100deg, #a6874e 0%, #e6d3ad 48%, #c8a96e 65%, #8a6d38 100%);
+    background: linear-gradient(100deg, #e02e2b 0%, #f26854 50%, #e04b28 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -102,7 +102,7 @@
   .sk-uiverse-loader {
     width: 70px;
     height: 70px;
-    background: linear-gradient(135deg, #e6d3ad 0%, var(--color-gold) 60%, #8a6d38 100%);
+    background: linear-gradient(135deg, #f26854 0%, var(--color-gold) 60%, #b8211f 100%);
     border-radius: 50px;
     -webkit-mask:
       radial-gradient(circle 31px at 50% calc(100% + 13px), #000 95%, #0000) top 4px left 50%,

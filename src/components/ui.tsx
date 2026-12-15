@@ -59,7 +59,7 @@ type BtnProps = {
 export function Button({ children, href, onClick, variant = 'gold', type = 'button', disabled, icon, className = '' }: BtnProps) {
   const { scrollTo } = useSmooth()
   const styles = {
-    gold: 'bg-gold text-ink [--fill:var(--color-ivory)]',
+    gold: 'bg-gold text-ivory [--fill:var(--color-ivory)] hover:text-ink',
     ghost: 'border border-ivory/25 text-ivory [--fill:var(--color-ivory)] hover:text-ink',
     dark: 'bg-violet text-ivory [--fill:var(--color-royal)]',
   }[variant]
@@ -148,12 +148,12 @@ export function LogoMark({ size = 30 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden>
       <defs>
         <linearGradient id="sk-logo-s" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#E6D3AD" />
-          <stop offset="0.55" stopColor="#C8A96E" />
-          <stop offset="1" stopColor="#8A6D38" />
+          <stop offset="0" stopColor="#F26854" />
+          <stop offset="0.55" stopColor="#E02E2B" />
+          <stop offset="1" stopColor="#B8211F" />
         </linearGradient>
       </defs>
-      <rect width="64" height="64" rx="18" fill="#142238" />
+      <rect width="64" height="64" rx="18" fill="#14234F" />
       <path
         d="M40 21C40 16.6 35.8 14 31.2 14C25.6 14 21.5 17.4 21.5 22.2C21.5 27.6 26.8 29.8 32.4 31.8C38.4 33.9 43 36.2 43 42.2C43 47.4 38.2 51 32 51C26.4 51 22 48 21.5 43"
         fill="none"
@@ -161,7 +161,7 @@ export function LogoMark({ size = 30 }: { size?: number }) {
         strokeWidth="5.5"
         strokeLinecap="round"
       />
-      <circle cx="43.5" cy="18.5" r="3" fill="#E6D3AD" />
+      <circle cx="43.5" cy="18.5" r="3" fill="#F26854" />
     </svg>
   )
 }

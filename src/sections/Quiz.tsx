@@ -180,7 +180,7 @@ export function Quiz() {
                           whileTap={!answered ? { scale: 0.97 } : undefined}
                           className={`relative flex items-center gap-4 rounded-2xl border p-4 text-left font-semibold transition-colors duration-300 ${
                             state === 'idle' ? 'border-violet/10 bg-lavender/40 hover:border-royal/40 hover:bg-lavender'
-                            : state === 'correct' ? 'border-gold bg-gold text-ink'
+                            : state === 'correct' ? 'border-gold bg-gold text-ivory'
                             : state === 'wrong' ? 'border-[#b3261e]/40 bg-[#b3261e]/10 text-[#8c1d17]'
                             : 'border-violet/5 opacity-45'
                           }`}

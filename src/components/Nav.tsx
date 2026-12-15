@@ -67,7 +67,7 @@ export function Nav({ ready }: { ready: boolean }) {
                 <a
                   href={`#${l.id}`}
                   onClick={(e) => (e.preventDefault(), go(l.id))}
-                  className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${active === l.id ? 'text-ink' : 'text-ivory/75 hover:text-ivory'}`}
+                  className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${active === l.id ? 'text-ivory' : 'text-ivory/75 hover:text-ivory'}`}
                 >
                   {active === l.id && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-gold" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
                   <span className="relative">{l.label}</span>
