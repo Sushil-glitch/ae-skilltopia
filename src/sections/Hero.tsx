@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, GraduationCap, X } from 'lucide-react'
 import { useReducedMotion } from 'motion/react'
 import { useSmooth } from '../lib/smooth'
@@ -15,7 +15,6 @@ type CardItem = {
   image: string
   fallback: string
   colors: { c1: string; c2: string; c3: string }
-  emblem: ReactNode
 }
 
 const CARDS: CardItem[] = [
@@ -34,13 +33,6 @@ const CARDS: CardItem[] = [
     image: 'https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=900&q=80',
     fallback: './hero/card-1.png',
     colors: { c1: '#563884', c2: '#29243f', c3: '#17132b' },
-    emblem: (
-      <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M26 92 L74 44 L88 58 L40 106 L22 110 Z" />
-        <path d="M66 52 L80 66" />
-        <circle cx="60" cy="60" r="46" strokeOpacity="0.3" strokeDasharray="4 5" />
-      </svg>
-    ),
   },
   {
     id: 'science',
@@ -57,14 +49,6 @@ const CARDS: CardItem[] = [
     image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80',
     fallback: './hero/card-2.png',
     colors: { c1: '#4a3a7a', c2: '#241c42', c3: '#141026' },
-    emblem: (
-      <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <circle cx="60" cy="60" r="14" />
-        <ellipse cx="60" cy="60" rx="44" ry="18" transform="rotate(-24 60 60)" />
-        <ellipse cx="60" cy="60" rx="44" ry="18" transform="rotate(24 60 60)" />
-        <circle cx="96" cy="44" r="4" fill="currentColor" />
-      </svg>
-    ),
   },
   {
     id: 'heritage',
@@ -81,12 +65,6 @@ const CARDS: CardItem[] = [
     image: 'https://images.unsplash.com/photo-1521920592574-49e0b121c964?auto=format&fit=crop&w=900&q=80',
     fallback: './hero/card-3.png',
     colors: { c1: '#603e8c', c2: '#2d2248', c3: '#17132b' },
-    emblem: (
-      <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1.6">
-        <circle cx="60" cy="60" r="38" />
-        <path d="M60 14 L67 53 L106 60 L67 67 L60 106 L53 67 L14 60 L53 53 Z" />
-      </svg>
-    ),
   },
   {
     id: 'rapid',
@@ -103,12 +81,6 @@ const CARDS: CardItem[] = [
     image: 'https://images.unsplash.com/photo-1453090927415-5f45085b65c0?auto=format&fit=crop&w=900&q=80',
     fallback: './hero/card-4.png',
     colors: { c1: '#6c4898', c2: '#30244e', c3: '#17132b' },
-    emblem: (
-      <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
-        <path d="M66 16 L28 66 H58 L50 104 L92 50 H62 Z" />
-        <circle cx="60" cy="60" r="48" strokeOpacity="0.25" />
-      </svg>
-    ),
   },
   {
     id: 'finale',
@@ -125,12 +97,6 @@ const CARDS: CardItem[] = [
     image: 'https://images.unsplash.com/photo-1631220706319-657942774d02?auto=format&fit=crop&w=900&q=80',
     fallback: './hero/card-5.png',
     colors: { c1: '#724e8a', c2: '#2e2244', c3: '#17132b' },
-    emblem: (
-      <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
-        <path d="M22 86 L30 38 L50 60 L60 28 L70 60 L90 38 L98 86 Z" />
-        <path d="M22 96 H98" />
-      </svg>
-    ),
   },
 ]
 
@@ -255,9 +221,6 @@ export function Hero({ ready }: { ready: boolean }) {
                     if (e.currentTarget.src !== c.fallback) e.currentTarget.src = c.fallback
                   }}
                 />
-                <span className="sk-card__emblem" aria-hidden>
-                  {c.emblem}
-                </span>
               </div>
               <span className="sk-card__num" aria-hidden>
                 {c.num}
