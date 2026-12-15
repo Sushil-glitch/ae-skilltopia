@@ -147,16 +147,21 @@ export function LogoMark({ size = 30 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden>
       <defs>
-        <linearGradient id="sk-logo-g" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+        <linearGradient id="sk-logo-s" x1="14" y1="10" x2="50" y2="54" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#ECD49A" />
           <stop offset="0.55" stopColor="#C9A45C" />
-          <stop offset="1" stopColor="#8F6D33" />
+          <stop offset="1" stopColor="#9A7638" />
         </linearGradient>
       </defs>
       <rect width="64" height="64" rx="18" fill="#29243F" />
-      <rect x="4" y="4" width="56" height="56" rx="14" fill="none" stroke="url(#sk-logo-g)" strokeWidth="1.6" strokeOpacity="0.45" />
-      <path d="M32 13L36.8 27.2L51 32L36.8 36.8L32 51L27.2 36.8L13 32L27.2 27.2Z" fill="url(#sk-logo-g)" />
-      <circle cx="32" cy="32" r="4.2" fill="#17132B" />
+      <path
+        d="M40 21C40 16.6 35.8 14 31.2 14C25.6 14 21.5 17.4 21.5 22.2C21.5 27.6 26.8 29.8 32.4 31.8C38.4 33.9 43 36.2 43 42.2C43 47.4 38.2 51 32 51C26.4 51 22 48 21.5 43"
+        fill="none"
+        stroke="url(#sk-logo-s)"
+        strokeWidth="5.5"
+        strokeLinecap="round"
+      />
+      <circle cx="43.5" cy="18.5" r="3" fill="#ECD49A" />
     </svg>
   )
 }
