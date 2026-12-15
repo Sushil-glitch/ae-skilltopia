@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
+import { ArrowUpRight } from 'lucide-react'
 import { NAV_LINKS } from '../lib/content'
 import { useSmooth } from '../lib/smooth'
 import { Button, LogoMark } from './ui'
@@ -73,6 +74,17 @@ export function Nav({ ready }: { ready: boolean }) {
                 </a>
               </li>
             ))}
+            <li>
+              <a
+                href="https://ae-elevate.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-gold transition-colors hover:text-ivory"
+              >
+                <span>Quiz Elevate</span>
+                <ArrowUpRight size={14} />
+              </a>
+            </li>
           </ul>
           <div className="flex items-center gap-2">
             <div className="hidden sm:block">
@@ -120,6 +132,22 @@ export function Nav({ ready }: { ready: boolean }) {
                   </motion.a>
                 </li>
               ))}
+              <li className="overflow-hidden">
+                <motion.a
+                  href="https://ae-elevate.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  initial={{ y: '100%' }}
+                  animate={{ y: 0 }}
+                  transition={{ delay: 0.25 + (NAV_LINKS.length + 1) * 0.06, duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
+                  className="display flex items-baseline gap-4 py-1 text-[clamp(2.4rem,11vw,4rem)] text-gold"
+                >
+                  <span className="font-sans text-xs tracking-widest text-ivory/60">0{NAV_LINKS.length + 2}</span>
+                  <span>Quiz Elevate</span>
+                  <ArrowUpRight size={24} className="self-center" />
+                </motion.a>
+              </li>
             </ul>
           </motion.div>
         )}

@@ -67,7 +67,10 @@ export function Footer() {
       chatHref="#enquire"
       chatLabel="partner with us"
       jobsLabel="explore"
-      jobs={NAV_LINKS.map((l) => ({ title: l.label.toLowerCase(), href: `#${l.id}` }))}
+      jobs={[
+        ...NAV_LINKS.map((l) => ({ title: l.label.toLowerCase(), href: `#${l.id}` })),
+        { title: 'quiz elevate ↗', href: 'https://ae-elevate.vercel.app/' },
+      ]}
       officeLabel="for schools"
       address={['hosted on your campus', 'written & stage rounds']}
       mapLabel="How it works"

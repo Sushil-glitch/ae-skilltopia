@@ -160,6 +160,15 @@ export function Hero({ ready }: { ready: boolean }) {
           <p className="sk-lede">
             Skilltopia organises and conducts quiz competitions for schools — giving your students a stage for curiosity, confidence and achievement.
           </p>
+          <a
+            href="https://ae-elevate.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#c9a45c] transition-colors hover:text-[#ecd49a]"
+          >
+            <span>Also explore Quiz Elevate</span>
+            <ArrowUpRight size={15} />
+          </a>
         </div>
       </div>
 
