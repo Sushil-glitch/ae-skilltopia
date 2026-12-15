@@ -15,6 +15,12 @@ export function SmoothScroll({ children, locked }: { children: ReactNode; locked
   const ref = useRef<Lenis | null>(null)
 
   useEffect(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search)
+    }
+    window.scrollTo(0, 0)
+
     if (prefersReducedMotion()) return
     const lenis = new Lenis({
       lerp: 0.075,
@@ -25,6 +31,7 @@ export function SmoothScroll({ children, locked }: { children: ReactNode; locked
       anchors: false,
     })
     ref.current = lenis
+    lenis.scrollTo(0, { immediate: true })
     lenis.on('scroll', ScrollTrigger.update)
     const tick = (t: number) => lenis.raf(t * 1000)
     gsap.ticker.add(tick)
@@ -58,7 +65,6 @@ export function SmoothScroll({ children, locked }: { children: ReactNode; locked
     } else if (typeof target === 'number') {
       window.scrollTo({ top: target, behavior: 'auto' })
     }
-    if (el && typeof target === 'string') history.replaceState(null, '', target)
   }, [])
 
   useEffect(() => {
