@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 
-const WORD = 'SKILLTOPIA'.split('')
-const DURATION_MS = 1250
+const DURATION_MS = 1200
 const EASE = [0.22, 1, 0.36, 1] as const
 
 /**
- * Smooth editorial curtain loader on initial open & refresh.
- * Skippable via click or keypress; skipped under prefers-reduced-motion.
+ * Minimal curtain loader showing only the Skilltopia gold loader mark
+ * on initial open & refresh. Skippable via click or keypress.
  */
 export function Loader({ onDone }: { onDone: () => void }) {
   const reduce = useReducedMotion()
@@ -69,74 +68,27 @@ export function Loader({ onDone }: { onDone: () => void }) {
       aria-live="polite"
       aria-label="Loading Skilltopia. Click or press any key to skip."
       onClick={finish}
-      className="grain fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center overflow-hidden bg-ink"
+      className="grain fixed inset-0 z-[100] flex cursor-pointer items-center justify-center overflow-hidden bg-ink"
       initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
       animate={exit ? { clipPath: 'inset(0% 0% 100% 0%)' } : undefined}
-      transition={{ duration: 0.6, ease: EASE }}
+      transition={{ duration: 0.55, ease: EASE }}
       onAnimationComplete={() => exit && onDone()}
     >
-      {/* soft radial ambient glow */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(45% 45% at 50% 50%, rgba(107, 74, 154, 0.28), transparent 70%), radial-gradient(25% 25% at 50% 50%, rgba(201, 164, 92, 0.12), transparent 70%)',
+            'radial-gradient(45% 45% at 50% 50%, rgba(107, 74, 154, 0.25), transparent 70%), radial-gradient(25% 25% at 50% 50%, rgba(201, 164, 92, 0.1), transparent 70%)',
         }}
         aria-hidden
       />
-
-      {/* small Uiverse loader + wordmark + hairline */}
       <motion.div
-        animate={exit ? { y: -28, opacity: 0 } : undefined}
+        initial={{ scale: 0.8, opacity: 0 }}
+        animate={{ scale: exit ? 0.9 : 1, opacity: exit ? 0 : 1 }}
         transition={{ duration: 0.4, ease: EASE }}
-        className="relative flex flex-col items-center px-6 text-center"
       >
-        <motion.div
-          initial={{ scale: 0.75, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.55, ease: EASE }}
-          className="mb-6"
-        >
-          <div className="sk-uiverse-loader" aria-hidden />
-        </motion.div>
-
-        <div className="display flex text-[clamp(1.75rem,5.2vw,4.2rem)] font-light text-ivory" aria-hidden>
-          {WORD.map((c, i) => (
-            <span key={i} className="inline-block overflow-hidden pb-[0.06em]">
-              <motion.span
-                className={`inline-block ${i >= 5 ? 'italic text-gold' : ''}`}
-                initial={{ y: '110%', opacity: 0 }}
-                animate={{ y: '0%', opacity: 1 }}
-                transition={{ delay: 0.08 + i * 0.03, duration: 0.65, ease: EASE }}
-              >
-                {c}
-              </motion.span>
-            </span>
-          ))}
-        </div>
-
-        <motion.div
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={{ scaleX: 1, opacity: 1 }}
-          transition={{ delay: 0.25, duration: 0.85, ease: EASE }}
-          className="mt-5 h-px w-36 origin-center bg-gradient-to-r from-transparent via-gold to-transparent"
-          aria-hidden
-        />
-
-        <motion.p
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.35, duration: 0.6, ease: EASE }}
-          className="eyebrow mt-4 text-[0.65rem] text-mist"
-        >
-          Curiosity · Confidence · Competition
-        </motion.p>
+        <div className="sk-uiverse-loader" aria-hidden />
       </motion.div>
-
-      <div className="absolute inset-x-6 bottom-8 flex items-center justify-between text-mist/70 md:inset-x-12">
-        <span className="eyebrow text-[0.65rem]">Quiz competitions for schools</span>
-        <span className="text-[0.7rem] tracking-widest uppercase text-ivory/45">Click anywhere to enter</span>
-      </div>
     </motion.div>
   )
 }
