@@ -994,14 +994,14 @@ export default function StickerSlapFooter({
                   fontSize: "clamp(4.2rem, 15vw, 13.5rem)",
                   fontWeight: 300,
                   lineHeight: 1,
-                  letterSpacing: "-0.03em",
+                  letterSpacing: "0.01em",
                   textAlign: "center",
                   color: "var(--ssf-cream)",
                   userSelect: "none",
                 }}
               >
                 <span>Skill</span>
-                <em style={{ fontStyle: "italic", color: "var(--ssf-accent)" }}>topia</em>
+                <em style={{ fontStyle: "italic", color: "var(--ssf-accent)", marginLeft: "0.04em" }}>topia</em>
               </div>
             ) : (
               <button type="button" className="ssf-wm-btn" onClick={replay} aria-label={"Write " + wordmark + " again"}>
