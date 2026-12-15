@@ -72,35 +72,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
         aria-hidden
       />
 
-      {/* expanding gold orbit ring */}
-      <motion.svg
-        viewBox="0 0 200 200"
-        className="pointer-events-none absolute h-[min(86vw,580px)] w-[min(86vw,580px)] text-royal"
-        initial={{ rotate: -90, opacity: 0, scale: 0.9 }}
-        animate={{ rotate: 180, opacity: exit ? 0 : 1, scale: exit ? 1.25 : 1 }}
-        transition={{
-          rotate: { duration: 4.5, ease: 'linear' },
-          opacity: { duration: 0.45, ease: EASE },
-          scale: { duration: 0.6, ease: EASE },
-        }}
-        aria-hidden
-      >
-        <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" strokeWidth="0.6" />
-        <motion.circle
-          cx="100"
-          cy="100"
-          r="94"
-          fill="none"
-          stroke="#C9A45C"
-          strokeWidth="1.2"
-          strokeLinecap="round"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.15, ease: EASE }}
-        />
-      </motion.svg>
-
-      {/* emblem + wordmark + hairline */}
+      {/* small Uiverse loader + wordmark + hairline */}
       <motion.div
         animate={exit ? { y: -28, opacity: 0 } : undefined}
         transition={{ duration: 0.4, ease: EASE }}
