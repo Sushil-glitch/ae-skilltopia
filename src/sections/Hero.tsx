@@ -13,6 +13,7 @@ type CardItem = {
   blurb: string
   facts: [string, string][]
   image: string
+  fallback: string
   colors: { c1: string; c2: string; c3: string }
   emblem: ReactNode
 }
@@ -30,7 +31,8 @@ const CARDS: CardItem[] = [
       ['Eligibility', 'Every registered student'],
       ['Focus', 'Logic & general curiosity'],
     ],
-    image: './hero/card-1.png',
+    image: 'https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=900&q=80',
+    fallback: './hero/card-1.png',
     colors: { c1: '#563884', c2: '#29243f', c3: '#17132b' },
     emblem: (
       <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -52,7 +54,8 @@ const CARDS: CardItem[] = [
       ['Topics', 'Space, nature & invention'],
       ['Scoring', 'Tiered difficulty points'],
     ],
-    image: './hero/card-2.png',
+    image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80',
+    fallback: './hero/card-2.png',
     colors: { c1: '#4a3a7a', c2: '#241c42', c3: '#141026' },
     emblem: (
       <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -75,7 +78,8 @@ const CARDS: CardItem[] = [
       ['Topics', 'History, arts & geography'],
       ['Goal', 'Connect ideas across eras'],
     ],
-    image: './hero/card-3.png',
+    image: 'https://images.unsplash.com/photo-1521920592574-49e0b121c964?auto=format&fit=crop&w=900&q=80',
+    fallback: './hero/card-3.png',
     colors: { c1: '#603e8c', c2: '#2d2248', c3: '#17132b' },
     emblem: (
       <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -96,7 +100,8 @@ const CARDS: CardItem[] = [
       ['Pace', '20-second clock'],
       ['Skill', 'Speed & composure'],
     ],
-    image: './hero/card-4.png',
+    image: 'https://images.unsplash.com/photo-1453090927415-5f45085b65c0?auto=format&fit=crop&w=900&q=80',
+    fallback: './hero/card-4.png',
     colors: { c1: '#6c4898', c2: '#30244e', c3: '#17132b' },
     emblem: (
       <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
@@ -117,7 +122,8 @@ const CARDS: CardItem[] = [
       ['Recognition', 'Certificates & trophies'],
       ['Audience', 'Students, teachers & parents'],
     ],
-    image: './hero/card-5.png',
+    image: 'https://images.unsplash.com/photo-1631220706319-657942774d02?auto=format&fit=crop&w=900&q=80',
+    fallback: './hero/card-5.png',
     colors: { c1: '#724e8a', c2: '#2e2244', c3: '#17132b' },
     emblem: (
       <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
@@ -128,7 +134,7 @@ const CARDS: CardItem[] = [
   },
 ]
 
-const AUTO_MS = 6000
+const AUTO_MS = 3000
 
 export function Hero({ ready }: { ready: boolean }) {
   const { scrollTo } = useSmooth()
@@ -240,7 +246,15 @@ export function Hero({ ready }: { ready: boolean }) {
               onClick={() => (o === 0 ? setModal(c) : setActive(i))}
             >
               <div className="sk-card__art">
-                <img src={c.image} alt="" className="sk-card__img" loading={i === 0 ? 'eager' : 'lazy'} />
+                <img
+                  src={c.image}
+                  alt=""
+                  className="sk-card__img"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  onError={(e) => {
+                    if (e.currentTarget.src !== c.fallback) e.currentTarget.src = c.fallback
+                  }}
+                />
                 <span className="sk-card__emblem" aria-hidden>
                   {c.emblem}
                 </span>
@@ -279,7 +293,13 @@ export function Hero({ ready }: { ready: boolean }) {
                 } as React.CSSProperties
               }
             >
-              <img src={modal.image} alt={modal.name} />
+              <img
+                src={modal.image}
+                alt={modal.name}
+                onError={(e) => {
+                  if (e.currentTarget.src !== modal.fallback) e.currentTarget.src = modal.fallback
+                }}
+              />
               <span className="sk-dialog__num" aria-hidden>
                 {modal.num}
               </span>
