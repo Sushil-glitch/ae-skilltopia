@@ -83,11 +83,16 @@ export function Loader({ onDone }: { onDone: () => void }) {
         aria-hidden
       />
       <motion.div
-        initial={{ scale: 0.8, opacity: 0 }}
-        animate={{ scale: exit ? 0.9 : 1, opacity: exit ? 0 : 1 }}
-        transition={{ duration: 0.4, ease: EASE }}
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: exit ? 0.94 : 1, opacity: exit ? 0 : 1 }}
+        transition={{ duration: 0.45, ease: EASE }}
+        className="relative flex flex-col items-center gap-6 px-6 text-center"
       >
         <div className="sk-uiverse-loader" aria-hidden />
+        <div className="display flex items-baseline text-[clamp(2.1rem,5vw,3.6rem)] font-light leading-none tracking-[0.04em] text-ivory">
+          <span>Skill</span>
+          <span className="ml-[0.06em] italic text-gold">topia</span>
+        </div>
       </motion.div>
     </motion.div>
   )
