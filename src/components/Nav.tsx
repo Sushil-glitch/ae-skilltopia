@@ -54,10 +54,10 @@ export function Nav({ ready }: { ready: boolean }) {
         <nav
           aria-label="Primary"
           className={`mx-auto flex max-w-7xl items-center justify-between rounded-full py-2 pl-4 pr-2 transition-[background,box-shadow,backdrop-filter] duration-500 ${
-            solid || open ? 'bg-ink/70 shadow-[0_10px_40px_-20px_rgba(0,0,0,.6)] ring-1 ring-ivory/10 backdrop-blur-xl' : ''
+            solid || open ? 'bg-ivory/85 shadow-[0_10px_40px_-20px_rgba(15,27,61,.2)] ring-1 ring-ink/10 backdrop-blur-xl' : ''
           }`}
         >
-          <a href="#top" onClick={(e) => (e.preventDefault(), setOpen(false), scrollTo(0))} className="flex items-center gap-2.5 text-ivory">
+          <a href="#top" onClick={(e) => (e.preventDefault(), setOpen(false), scrollTo(0))} className="flex items-center gap-2.5 text-ink">
             <LogoMark />
             <span className="display text-xl font-medium tracking-tight">Skilltopia</span>
           </a>
@@ -67,7 +67,7 @@ export function Nav({ ready }: { ready: boolean }) {
                 <a
                   href={`#${l.id}`}
                   onClick={(e) => (e.preventDefault(), go(l.id))}
-                  className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${active === l.id ? 'text-ivory' : 'text-ivory/75 hover:text-ivory'}`}
+                  className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${active === l.id ? 'text-ivory' : 'text-ink/75 hover:text-ink'}`}
                 >
                   {active === l.id && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-gold" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
                   <span className="relative">{l.label}</span>
@@ -79,7 +79,7 @@ export function Nav({ ready }: { ready: boolean }) {
                 href="https://ae-elevate.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-gold transition-colors hover:text-ivory"
+                className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold text-gold transition-colors hover:text-ink"
               >
                 <span>Quiz Elevate</span>
                 <ArrowUpRight size={14} />
@@ -97,7 +97,7 @@ export function Nav({ ready }: { ready: boolean }) {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? 'Close menu' : 'Open menu'}
-              className="relative grid h-11 w-11 place-items-center rounded-full bg-ivory/10 text-ivory lg:hidden"
+              className="relative grid h-11 w-11 place-items-center rounded-full bg-ink/10 text-ink lg:hidden"
             >
               <span className={`absolute h-[1.5px] w-5 bg-current transition-transform duration-500 ${open ? 'rotate-45' : '-translate-y-1'}`} />
               <span className={`absolute h-[1.5px] w-5 bg-current transition-transform duration-500 ${open ? '-rotate-45' : 'translate-y-1'}`} />

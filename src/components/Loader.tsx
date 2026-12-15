@@ -68,7 +68,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
       aria-live="polite"
       aria-label="Loading Skilltopia. Click or press any key to skip."
       onClick={finish}
-      className="grain fixed inset-0 z-[100] flex cursor-pointer items-center justify-center overflow-hidden bg-ink"
+      className="grain fixed inset-0 z-[100] flex cursor-pointer items-center justify-center overflow-hidden bg-ivory"
       initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
       animate={exit ? { clipPath: 'inset(0% 0% 100% 0%)' } : undefined}
       transition={{ duration: 0.55, ease: EASE }}
@@ -78,7 +78,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(45% 45% at 50% 50%, rgba(22, 39, 90, 0.35), transparent 70%), radial-gradient(25% 25% at 50% 50%, rgba(224, 46, 43, 0.12), transparent 70%)',
+            'radial-gradient(45% 45% at 50% 50%, rgba(15, 27, 61, 0.06), transparent 70%), radial-gradient(25% 25% at 50% 50%, rgba(224, 46, 43, 0.08), transparent 70%)',
         }}
         aria-hidden
       />
@@ -89,7 +89,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
         className="relative flex flex-col items-center gap-6 px-6 text-center"
       >
         <div className="sk-uiverse-loader" aria-hidden />
-        <div className="display flex items-baseline text-[clamp(2.1rem,5vw,3.6rem)] font-light leading-none tracking-[0.04em] text-ivory">
+        <div className="display flex items-baseline text-[clamp(2.1rem,5vw,3.6rem)] font-light leading-none tracking-[0.04em] text-ink">
           <span>Skill</span>
           <span className="ml-[0.06em] italic text-gold">topia</span>
         </div>

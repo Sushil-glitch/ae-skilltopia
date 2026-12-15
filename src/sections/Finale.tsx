@@ -38,17 +38,17 @@ export function FinalCTA() {
   )
 
   return (
-    <section ref={ref} onPointerMove={move} className="grain relative overflow-hidden bg-ink py-16 md:py-24" aria-label="Get started">
+    <section ref={ref} onPointerMove={move} className="grain relative overflow-hidden bg-ivory py-16 md:py-24" aria-label="Get started">
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <div className="relative select-none" aria-hidden>
-          <Text className="text-transparent [-webkit-text-stroke:1px_rgba(250,249,246,.22)]" />
+          <Text className="text-transparent [-webkit-text-stroke:1px_rgba(15,27,61,.2)]" />
           <motion.div className="absolute inset-0" style={{ WebkitMaskImage: reduce ? undefined : mask, maskImage: reduce ? undefined : mask }}>
             <Text className="gold-text" />
           </motion.div>
         </div>
         <h2 className="sr-only">Ready when your students are.</h2>
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease: EXPO }} className="mt-10 flex flex-col items-center gap-5 text-center">
-          <p className="max-w-md text-lg text-mist">Give your students a stage to discover what they’re capable of.</p>
+          <p className="max-w-md text-lg text-violet/75">Give your students a stage to discover what they’re capable of.</p>
           <Button href="#enquire" className="!px-8 !py-4 text-base">Start a partnership</Button>
         </motion.div>
       </div>
@@ -93,8 +93,8 @@ export function Footer() {
       credits={[]}
       height="auto"
       wordmarkMaxHeight="28svh"
-      paper="#0f1b3d"
-      panel="#14234f"
+      paper="#faf9f6"
+      panel="#0f1b3d"
       ink="#0f1b3d"
       cream="#faf9f6"
       accent="#e02e2b"

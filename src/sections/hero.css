@@ -3,15 +3,15 @@
    ────────────────────────────────────────────────────────────── */
 .sk-hero,
 .sk-modal {
-  --sk-bg: #0f1b3d;
+  --sk-bg: #faf9f6;
   --sk-gold: #e02e2b;
   --sk-gold-2: #f26854;
   --sk-ivory: #faf9f6;
-  --sk-ink: #14234f;
+  --sk-ink: #0f1b3d;
   --sk-ink-2: #16275a;
   --sk-lilac: #eae8e1;
   --sk-lilac-ink: #16275a;
-  --sk-muted: rgba(250, 249, 246, 0.74);
+  --sk-muted: rgba(15, 27, 61, 0.72);
 
   --sk-display: var(--font-display, "Fraunces Variable", Georgia, serif);
   --sk-body: var(--font-sans, "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif);
@@ -33,12 +33,12 @@
   height: var(--sk-hero-h);
   overflow: hidden;
   isolation: isolate;
-  color: var(--sk-ivory);
+  color: var(--sk-ink);
   font-family: var(--sk-body);
   background:
-    radial-gradient(55% 60% at 72% 58%, rgba(22, 39, 90, 0.45), transparent 70%),
-    radial-gradient(40% 40% at 8% 8%, rgba(224, 46, 43, 0.08), transparent 70%),
-    repeating-linear-gradient(to bottom, transparent 0 65px, rgba(250, 249, 246, 0.035) 65px 66px),
+    radial-gradient(55% 60% at 72% 58%, rgba(22, 39, 90, 0.06), transparent 70%),
+    radial-gradient(40% 40% at 8% 8%, rgba(224, 46, 43, 0.06), transparent 70%),
+    repeating-linear-gradient(to bottom, transparent 0 65px, rgba(15, 27, 61, 0.045) 65px 66px),
     var(--sk-bg);
 }
 
@@ -76,7 +76,7 @@
   font-size: var(--sk-fs);
   line-height: 0.96;
   letter-spacing: -0.035em;
-  color: var(--sk-ivory);
+  color: var(--sk-ink);
   font-variation-settings: "opsz" 72;
 }
 .sk-title > span {
@@ -301,7 +301,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--sk-bg);
+  background: #0f1b3d;
   opacity: var(--dim);
   transition: opacity 0.8s ease;
   pointer-events: none;
@@ -354,7 +354,7 @@
   padding: 10px 16px;
   border-radius: 999px;
   background: var(--sk-gold);
-  color: var(--sk-bg);
+  color: var(--sk-ivory);
   font: 700 0.78rem/1 var(--sk-body);
   white-space: nowrap;
   opacity: 0;

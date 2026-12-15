@@ -22,8 +22,8 @@
 
 @layer base {
   html {
-    background: var(--color-ink);
-    color: var(--color-ivory);
+    background: var(--color-ivory);
+    color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }

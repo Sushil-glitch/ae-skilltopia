@@ -76,7 +76,7 @@ export function Intro() {
   const words = MANIFESTO.split(' ')
 
   return (
-    <section id="about" className="relative overflow-hidden rounded-t-[2.5rem] bg-ivory py-16 text-violet md:rounded-t-[3.5rem] md:py-24">
+    <section id="about" className="relative overflow-hidden rounded-t-[2.5rem] bg-lavender py-16 text-violet md:rounded-t-[3.5rem] md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <Eyebrow tone="royal">Introducing Skilltopia</Eyebrow>
         <div ref={ref} className="mt-5 md:pl-10">

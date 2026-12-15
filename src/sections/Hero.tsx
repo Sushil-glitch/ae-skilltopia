@@ -164,7 +164,7 @@ export function Hero({ ready }: { ready: boolean }) {
             href="https://ae-elevate.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#f26854] transition-colors hover:text-[#faf9f6]"
+            className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#e02e2b] transition-colors hover:text-[#0f1b3d]"
           >
             <span>Also explore Quiz Elevate</span>
             <ArrowUpRight size={15} />
