@@ -16,7 +16,13 @@ export function SmoothScroll({ children, locked }: { children: ReactNode; locked
 
   useEffect(() => {
     if (prefersReducedMotion()) return
-    const lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), touchMultiplier: 1.4, anchors: { offset: -72 } })
+    const lenis = new Lenis({
+      lerp: 0.085,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.3,
+      anchors: { offset: -72 },
+    })
     ref.current = lenis
     lenis.on('scroll', ScrollTrigger.update)
     const tick = (t: number) => lenis.raf(t * 1000)

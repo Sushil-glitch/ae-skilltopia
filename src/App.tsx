@@ -13,26 +13,14 @@ import { Process } from './sections/Process'
 import { Enquiry } from './sections/Enquiry'
 import { FinalCTA, Footer } from './sections/Finale'
 
-const LOADER_KEY = 'skilltopia_loaded'
-
 function shouldShowLoader() {
   if (typeof window === 'undefined') return false
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
-  try {
-    return !sessionStorage.getItem(LOADER_KEY)
-  } catch {
-    return true
-  }
+  return !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
 export default function App() {
   const [loading, setLoading] = useState(shouldShowLoader)
   const done = useCallback(() => {
-    try {
-      sessionStorage.setItem(LOADER_KEY, '1')
-    } catch {
-      // ignore storage errors in restricted contexts
-    }
     setLoading(false)
   }, [])
 
