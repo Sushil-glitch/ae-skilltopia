@@ -82,9 +82,9 @@ export function Footer() {
         { role: 'initiative', name: 'skilltopia for schools' },
         { role: 'format', name: 'written & stage rounds' },
       ]}
-      height="86svh"
-      wordmarkMaxHeight="42svh"
-      paper="#faf8f3"
+      height="auto"
+      wordmarkMaxHeight="28svh"
+      paper="#17132a"
       panel="#29243f"
       ink="#17132a"
       cream="#faf8f3"
