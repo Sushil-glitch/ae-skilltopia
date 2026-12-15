@@ -41,7 +41,7 @@ export function FinalCTA() {
     <section ref={ref} onPointerMove={move} className="grain relative overflow-hidden bg-ink py-16 md:py-24" aria-label="Get started">
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <div className="relative select-none" aria-hidden>
-          <Text className="text-transparent [-webkit-text-stroke:1px_rgba(249,246,239,.22)]" />
+          <Text className="text-transparent [-webkit-text-stroke:1px_rgba(248,247,244,.22)]" />
           <motion.div className="absolute inset-0" style={{ WebkitMaskImage: reduce ? undefined : mask, maskImage: reduce ? undefined : mask }}>
             <Text className="gold-text" />
           </motion.div>
@@ -93,11 +93,11 @@ export function Footer() {
       credits={[]}
       height="auto"
       wordmarkMaxHeight="28svh"
-      paper="#0f1f1a"
-      panel="#172d25"
-      ink="#0f1f1a"
-      cream="#f9f6ef"
-      accent="#d4944c"
+      paper="#0d1624"
+      panel="#142238"
+      ink="#0d1624"
+      cream="#f8f7f4"
+      accent="#c8a96e"
       fontSans="'Manrope Variable', ui-sans-serif, system-ui, sans-serif"
     />
   )

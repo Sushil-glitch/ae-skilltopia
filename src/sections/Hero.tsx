@@ -32,7 +32,7 @@ const CARDS: CardItem[] = [
     ],
     image: 'https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=900&q=80',
     fallback: './hero/card-1.png',
-    colors: { c1: '#2c5b4b', c2: '#172d25', c3: '#0f1f1a' },
+    colors: { c1: '#2c4a75', c2: '#142238', c3: '#0d1624' },
   },
   {
     id: 'science',
@@ -48,7 +48,7 @@ const CARDS: CardItem[] = [
     ],
     image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80',
     fallback: './hero/card-2.png',
-    colors: { c1: '#244b3e', c2: '#152a22', c3: '#0d1b16' },
+    colors: { c1: '#253f64', c2: '#121f33', c3: '#0a121e' },
   },
   {
     id: 'heritage',
@@ -64,7 +64,7 @@ const CARDS: CardItem[] = [
     ],
     image: 'https://images.unsplash.com/photo-1521920592574-49e0b121c964?auto=format&fit=crop&w=900&q=80',
     fallback: './hero/card-3.png',
-    colors: { c1: '#316250', c2: '#1a332a', c3: '#0f1f1a' },
+    colors: { c1: '#32527e', c2: '#17273f', c3: '#0d1624' },
   },
   {
     id: 'rapid',
@@ -80,7 +80,7 @@ const CARDS: CardItem[] = [
     ],
     image: 'https://images.unsplash.com/photo-1453090927415-5f45085b65c0?auto=format&fit=crop&w=900&q=80',
     fallback: './hero/card-4.png',
-    colors: { c1: '#376a57', c2: '#1d372d', c3: '#0f1f1a' },
+    colors: { c1: '#2b476e', c2: '#15243b', c3: '#0d1624' },
   },
   {
     id: 'finale',
@@ -96,7 +96,7 @@ const CARDS: CardItem[] = [
     ],
     image: 'https://images.unsplash.com/photo-1631220706319-657942774d02?auto=format&fit=crop&w=900&q=80',
     fallback: './hero/card-5.png',
-    colors: { c1: '#446854', c2: '#1d352c', c3: '#0f1f1a' },
+    colors: { c1: '#36547a', c2: '#17263c', c3: '#0d1624' },
   },
 ]
 
@@ -164,7 +164,7 @@ export function Hero({ ready }: { ready: boolean }) {
             href="https://ae-elevate.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#d4944c] transition-colors hover:text-[#ecc189]"
+            className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#c8a96e] transition-colors hover:text-[#e6d3ad]"
           >
             <span>Also explore Quiz Elevate</span>
             <ArrowUpRight size={15} />
