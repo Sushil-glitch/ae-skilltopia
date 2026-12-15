@@ -3,14 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="canonical" href="https://skilltopia.in/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#1d1830" />
     <meta name="description" content="Skilltopia brings curiosity-led quiz competitions to schools. Partner with us to host a Skilltopia competition." />
     <title>Skilltopia — Quiz competitions that spark curious minds</title>
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://skilltopia.in/" />
+    <meta property="og:title" content="Skilltopia — Quiz competitions that spark curious minds" />
+    <meta property="og:description" content="Skilltopia brings curiosity-led quiz competitions to schools. Partner with us to host a Skilltopia competition." />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Skilltopia — Quiz competitions that spark curious minds" />
+    <meta name="twitter:description" content="Skilltopia brings curiosity-led quiz competitions to schools. Partner with us to host a Skilltopia competition." />
+    <meta name="twitter:image" content="/og-image.png" />
+
     <meta name="claude:search" content="A premium, animated marketing website for Skilltopia, an initiative running quiz competitions in schools. Visitors see a 3D gold crystal hero, scroll through the competition format, play a timed sample quiz, compare benefits and send a partnership enquiry. Dark violet and gold, with serif display type. Similar to an Awwwards-style landing page." />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main style="min-height:100vh;background:#17132a;color:#faf8f3;font-family:Georgia,serif;display:flex;flex-direction:column;justify-content:center;padding:48px 24px;max-width:1120px;margin:0 auto;">
+        <p style="font-family:system-ui,sans-serif;font-size:12px;letter-spacing:0.24em;text-transform:uppercase;color:#c9a45c;font-weight:700;margin:0 0 16px;">Quiz competitions for schools</p>
+        <h1 style="font-size:clamp(3.5rem,7vw,6.5rem);font-weight:300;line-height:0.95;margin:0 0 20px;">Where curious minds compete.</h1>
+        <p style="font-family:system-ui,sans-serif;font-size:17px;line-height:1.6;color:#b9aecf;max-width:460px;margin:0 0 24px;">Skilltopia organises and conducts quiz competitions for schools — giving your students a stage for curiosity, confidence and achievement.</p>
+        <div>
+          <a href="#enquire" style="display:inline-block;background:#c9a45c;color:#17132a;font-family:system-ui,sans-serif;font-weight:700;padding:12px 24px;border-radius:999px;text-decoration:none;margin-right:12px;">Host a competition</a>
+          <a href="#quiz" style="display:inline-block;border:1px solid rgba(250,248,243,0.25);color:#faf8f3;font-family:system-ui,sans-serif;font-weight:600;padding:12px 24px;border-radius:999px;text-decoration:none;">Try a sample quiz</a>
+        </div>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

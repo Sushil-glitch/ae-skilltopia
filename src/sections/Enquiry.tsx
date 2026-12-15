@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react'
-import { AlertCircle, CheckCircle2, Loader2, Mail, Send } from 'lucide-react'
+import { AlertCircle, Loader2, Mail, Send } from 'lucide-react'
 import { Button, Eyebrow, MaskWords } from '../components/ui'
 import { CONTACT_EMAIL, EMPTY_ENQUIRY, EnquiryError, submitEnquiry, validateEnquiry, type Enquiry as Data, type EnquiryErrors } from '../lib/enquiry'
 
@@ -100,8 +100,11 @@ export function Enquiry() {
         <div className="relative rounded-[2rem] bg-ivory p-6 text-violet shadow-[0_50px_100px_-40px_rgba(0,0,0,.55)] md:p-10">
           <AnimatePresence mode="wait">
             {status.kind === 'sent' ? (
-              <motion.div key="sent" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="flex min-h-[480px] flex-col items-center justify-center text-center" role="status">
-                <CheckCircle2 size={56} className="text-gold" />
+              <motion.div key="sent" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="flex min-h-[480px] flex-col items-center justify-center text-center" role="status">
+                <svg viewBox="0 0 56 56" className="h-14 w-14 text-gold" aria-hidden>
+                  <motion.circle cx="28" cy="28" r="24" fill="none" stroke="currentColor" strokeWidth="2.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} />
+                  <motion.path d="M18 29 L25 36 L39 21" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.5, delay: 0.35, ease: [0.22, 1, 0.36, 1] }} />
+                </svg>
                 <h3 className="display mt-6 text-4xl">Enquiry received.</h3>
                 <p className="mt-3 max-w-sm text-violet/70">Thank you, {d.name.split(' ')[0]}. Our team will contact you at {d.email}.</p>
                 <button onClick={() => (setD(EMPTY_ENQUIRY), setTouched({}), setErrors({}), setStatus({ kind: 'idle' }))} className="mt-8 text-sm font-semibold text-royal underline underline-offset-4">
@@ -109,7 +112,7 @@ export function Enquiry() {
                 </button>
               </motion.div>
             ) : (
-              <motion.form key="form" ref={formRef} onSubmit={submit} noValidate exit={{ opacity: 0 }} className="grid gap-x-6 gap-y-7 sm:grid-cols-2">
+              <motion.form key="form" ref={formRef} onSubmit={submit} noValidate initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} exit={{ opacity: 0 }} className="grid gap-x-6 gap-y-7 sm:grid-cols-2">
                 <div className="sm:col-span-2">
                   <Field label="School name" id={`${uid}-school`} error={err('school')}>
                     <input {...a11y('school')} className="field" autoComplete="organization" value={d.school} onChange={(e) => set('school', e.target.value)} onBlur={() => blur('school')} />

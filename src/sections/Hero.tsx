@@ -1,10 +1,12 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useRef, type ReactNode } from 'react'
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
-import { GraduationCap } from 'lucide-react'
+import { ArrowDown, GraduationCap } from 'lucide-react'
 import { Button } from '../components/ui'
 import { HeroStage } from './HeroStage'
 
-const EXPO = [0.19, 1, 0.22, 1] as const
+const HeroScene = lazy(() => import('./HeroScene'))
+
+const EXPO = [0.22, 1, 0.36, 1] as const
 
 /** Each line flips up from below in 3D, like a card turning toward you. */
 function Line({ children, i, ready, className = '' }: { children: ReactNode; i: number; ready: boolean; className?: string }) {
@@ -64,21 +66,21 @@ export function Hero({ ready }: { ready: boolean }) {
 
       <motion.div
         style={{ rotateX: tilt, scale: out, opacity: fade }}
-        className="relative z-10 mx-auto grid min-h-[100svh] max-w-7xl origin-top items-center gap-10 px-5 pb-12 pt-28 md:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-6 lg:pb-14"
+        className="relative z-10 mx-auto grid min-h-[100svh] max-w-7xl origin-top items-center gap-10 px-5 pb-16 pt-36 md:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-6 lg:pb-20 lg:pt-36"
       >
         <div>
           <motion.div style={{ x: tx, y: ty }}>
             <motion.div
-              className="eyebrow mb-6 flex items-center gap-3 text-gold"
+              className="eyebrow mb-5 flex items-center gap-3 text-gold"
               initial={{ opacity: 0, x: -20 }}
               animate={ready ? { opacity: 1, x: 0 } : undefined}
               transition={{ duration: 1, ease: EXPO, delay: 0.1 }}
             >
               <GraduationCap size={16} /> Quiz competitions for schools
             </motion.div>
-            <h1 className="display text-[clamp(3.2rem,13vw,5.5rem)] font-light text-ivory lg:text-[clamp(4rem,7vw,8.4rem)]" aria-label="Where curious minds compete.">
+            <h1 className="display text-[clamp(3.5rem,7vw,6.5rem)] font-light text-ivory" aria-label="Where curious minds compete.">
               <Line i={0} ready={ready}>Where</Line>
-              <Line i={1} ready={ready} className="pl-[0.5em]">
+              <Line i={1} ready={ready}>
                 <motion.span className="gold-text italic" style={{ fontVariationSettings: fvs }}>
                   curious
                 </motion.span>
@@ -93,12 +95,12 @@ export function Hero({ ready }: { ready: boolean }) {
             initial={{ opacity: 0, y: 30 }}
             animate={ready ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 1.1, ease: EXPO, delay: 0.65 }}
-            className="mt-8 max-w-md"
+            className="mt-5 max-w-md"
           >
             <p className="text-[1.05rem] leading-relaxed text-mist">
               Skilltopia organises and conducts quiz competitions for schools — giving your students a stage for curiosity, confidence and achievement.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <Button href="#enquire">Host a competition</Button>
               <Button href="#quiz" variant="ghost">
                 Try a sample quiz
@@ -107,10 +109,24 @@ export function Hero({ ready }: { ready: boolean }) {
           </motion.div>
         </div>
 
-        <div className="relative lg:-mr-6">
-          <HeroStage ready={ready} />
+        <div className="relative lg:-mr-4">
+          <Suspense fallback={<div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_50%_45%,rgba(201,164,92,0.18),transparent_65%)]" aria-hidden />}>
+            <HeroScene reduce={reduce} scrollProgress={scrollYProgress} />
+          </Suspense>
+          <div className="relative z-10">
+            <HeroStage ready={ready} />
+          </div>
         </div>
       </motion.div>
+
+      <a
+        href="#about"
+        aria-label="Scroll to about section"
+        className="group absolute bottom-5 left-1/2 z-20 hidden -translate-x-1/2 items-center gap-2 rounded-full border border-ivory/15 bg-ink/70 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-ivory/80 backdrop-blur-md transition-colors hover:border-gold/60 hover:text-gold sm:inline-flex"
+      >
+        <ArrowDown size={14} className="text-gold transition-transform duration-300 group-hover:translate-y-0.5" />
+        <span>Scroll</span>
+      </a>
     </section>
   )
 }

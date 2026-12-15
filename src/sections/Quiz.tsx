@@ -162,8 +162,6 @@ export function Quiz() {
         <motion.div
           ref={cardRef}
           tabIndex={-1}
-          layout
-          transition={{ layout: { duration: 0.6, ease: EXPO } }}
           className="relative min-h-[520px] overflow-hidden rounded-[2rem] bg-ivory p-6 shadow-[0_40px_80px_-40px_rgba(41,36,63,.35)] ring-1 ring-violet/5 outline-none md:p-10"
         >
           <div className="sr-only" aria-live="polite">
@@ -186,16 +184,38 @@ export function Quiz() {
             )}
 
             {phase === 'play' && (
-              <motion.div key={`q-${idx}`} style={{ transformPerspective: 1200, transformOrigin: '50% 50% -200px' }} initial={{ opacity: 0, rotateY: 70 }} animate={{ opacity: 1, rotateY: 0 }} exit={{ opacity: 0, rotateY: -70 }} transition={{ duration: 0.55, ease: EXPO }}>
+              <motion.div
+                key={`q-${idx}`}
+                className="w-full"
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -24 }}
+                transition={{ duration: 0.35, ease: EXPO }}
+              >
                 <div className="flex items-center justify-between gap-4">
                   <div>
                     <span className="eyebrow text-royal">{q.category}</span>
                     <p className="mt-1 text-sm font-medium text-violet/50">Question {idx + 1} of {QUIZ.length}</p>
                   </div>
                   <div className="flex items-center gap-2 text-violet">
-                    <Timer size={16} className="text-violet/40" />
+                    <Timer size={16} className={left <= 5 && !answered ? 'text-amber-600' : 'text-violet/40'} />
                     <TimerRing left={left} />
                   </div>
+                </div>
+                <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-violet/10" aria-hidden>
+                  <motion.div
+                    className={`h-full rounded-full transition-colors duration-300 ${
+                      left <= 5 && !answered ? 'bg-amber-500' : 'bg-gold'
+                    }`}
+                    animate={{
+                      width: `${(left / SECONDS) * 100}%`,
+                      opacity: left <= 5 && !answered && !reduce ? [1, 0.55, 1] : 1,
+                    }}
+                    transition={{
+                      width: { duration: 0.95, ease: 'linear' },
+                      opacity: { duration: 0.7, repeat: left <= 5 && !answered && !reduce ? Infinity : 0 },
+                    }}
+                  />
                 </div>
                 <h3 className="display mt-8 text-[clamp(1.7rem,3.2vw,2.6rem)] font-normal !leading-[1.1] !tracking-[-0.02em]">{q.question}</h3>
                 <LayoutGroup>

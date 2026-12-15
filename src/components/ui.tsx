@@ -107,7 +107,7 @@ export function Button({ children, href, onClick, variant = 'gold', type = 'butt
 /* ---------- Masked line/word reveal ---------- */
 const lineV: Variants = {
   hidden: { y: '110%', rotate: 4 },
-  show: (i: number) => ({ y: '0%', rotate: 0, transition: { duration: 1.1, ease: [0.19, 1, 0.22, 1], delay: i * 0.08 } }),
+  show: (i: number) => ({ y: '0%', rotate: 0, transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: i * 0.06 } }),
 }
 export function MaskWords({ text, className = '', delay = 0, as: Tag = 'h2' }: { text: string; className?: string; delay?: number; as?: 'h2' | 'h3' | 'p' }) {
   const words = text.split(' ')
