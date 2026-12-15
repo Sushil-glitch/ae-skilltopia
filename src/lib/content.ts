@@ -12,7 +12,7 @@ export const NAV_LINKS = [
 ] as const
 
 export const MANIFESTO =
-  'Skilltopia is an educational initiative that brings quiz competitions to schools. We believe the best learning begins with a good question — one that makes a student lean forward, think fast, and discover they know more than they thought.'
+  'Skilltopia is an educational initiative that brings quiz competitions to schools. We believe the best learning begins with a good question, one that makes a student lean forward, think fast, and discover they know more than they thought.'
 
 export const VALUES = ['Curiosity', 'Competition', 'Confidence', 'Character', 'Collaboration']
 

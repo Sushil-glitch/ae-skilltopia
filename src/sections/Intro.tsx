@@ -16,7 +16,7 @@ import { Eyebrow } from '../components/ui'
 const HIGHLIGHT = new Set(['quiz', 'competitions', 'question', 'think', 'fast,', 'discover'])
 
 function Word({ w, range, progress }: { w: string; range: [number, number]; progress: MotionValue<number> }) {
-  const opacity = useTransform(progress, range, [0.35, 1])
+  const opacity = useTransform(progress, range, [0.45, 1])
   const key = w.toLowerCase().replace(/[—.]/g, '')
   return (
     <motion.span style={{ opacity }} className={`mr-[0.25em] inline-block ${HIGHLIGHT.has(key) ? 'italic text-gold' : ''}`}>
@@ -72,17 +72,15 @@ function VelocityRow({ base, children }: { base: number; children: string[] }) {
 
 export function Intro() {
   const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.92', 'center 0.55'] })
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.95', 'start 0.35'] })
   const words = MANIFESTO.split(' ')
 
   return (
     <section id="about" className="relative overflow-hidden rounded-t-[2.5rem] bg-ivory py-16 text-violet md:rounded-t-[3.5rem] md:py-24">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-[220px_1fr] md:px-8">
-        <div className="md:pt-3">
-          <Eyebrow tone="royal">Introducing Skilltopia</Eyebrow>
-        </div>
-        <div ref={ref}>
-          <p className="display text-[clamp(1.9rem,4.4vw,3.9rem)] font-light !leading-[1.12] !tracking-[-0.02em]">
+      <div className="mx-auto max-w-6xl px-5 md:px-8">
+        <Eyebrow tone="royal">Introducing Skilltopia</Eyebrow>
+        <div ref={ref} className="mt-5 md:pl-10">
+          <p className="display max-w-4xl text-[clamp(1.75rem,3.8vw,3.2rem)] font-light !leading-[1.18] !tracking-[-0.02em]">
             {words.map((w, i) => (
               <Word key={i} w={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />
             ))}
