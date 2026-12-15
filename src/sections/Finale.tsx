@@ -1,10 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { animate, motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
-import { ArrowUp } from 'lucide-react'
-import { Button, LogoMark, Mascot, Magnetic } from '../components/ui'
+import { Button, Mascot } from '../components/ui'
+import StickerSlapFooter from '../components/ui/sticker-slap-footer'
 import { NAV_LINKS } from '../lib/content'
 import { CONTACT_EMAIL } from '../lib/enquiry'
-import { useSmooth } from '../lib/smooth'
 
 const EXPO = [0.19, 1, 0.22, 1] as const
 
@@ -59,86 +58,46 @@ export function FinalCTA() {
 }
 
 export function Footer() {
-  const { scrollTo } = useSmooth()
-  const letters = 'Skilltopia'.split('')
   return (
-    <footer className="relative overflow-hidden bg-violet pt-20 text-ivory">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-[1.4fr_1fr_1fr_auto] md:px-8">
-        <div>
-          <div className="flex items-center gap-3">
-            <LogoMark size={36} />
-            <span className="display text-2xl">Skilltopia</span>
-          </div>
-          <p className="mt-5 max-w-xs leading-relaxed text-mist">Quiz competitions that spark curiosity, build confidence and celebrate achievement in schools.</p>
-        </div>
-        <nav aria-label="Footer">
-          <p className="eyebrow mb-5 text-gold">Explore</p>
-          <ul className="space-y-2.5">
-            {NAV_LINKS.map((l) => (
-              <li key={l.id}>
-                <a href={`#${l.id}`} onClick={(e) => (e.preventDefault(), scrollTo(`#${l.id}`))} className="group relative inline-block text-ivory/75 transition-colors hover:text-ivory">
-                  {l.label}
-                  <span className="absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-gold transition-transform duration-500 group-hover:origin-left group-hover:scale-x-100" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div>
-          <p className="eyebrow mb-5 text-gold">Get in touch</p>
-          <ul className="space-y-2.5 text-ivory/75">
-            <li>
-              <a href="#enquire" onClick={(e) => (e.preventDefault(), scrollTo('#enquire'))} className="hover:text-ivory">Partnership enquiry</a>
-            </li>
-            {CONTACT_EMAIL && (
-              <li>
-                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-ivory">{CONTACT_EMAIL}</a>
-              </li>
-            )}
-          </ul>
-        </div>
-        <Magnetic strength={0.4}>
-          <button onClick={() => scrollTo(0)} aria-label="Back to top" className="group relative grid h-28 w-28 place-items-center">
-            <svg viewBox="0 0 100 100" className="absolute inset-0 animate-[spin_14s_linear_infinite] text-mist" aria-hidden>
-              <defs>
-                <path id="circ" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
-              </defs>
-              <text fontSize="9.5" letterSpacing="3.2" fill="currentColor" fontWeight="700">
-                <textPath href="#circ">BACK TO TOP • BACK TO TOP •</textPath>
-              </text>
-            </svg>
-            <span className="grid h-12 w-12 place-items-center rounded-full bg-gold text-ink transition-transform duration-500 group-hover:-translate-y-1">
-              <ArrowUp size={18} />
-            </span>
-          </button>
-        </Magnetic>
-      </div>
-
-      <div className="mx-auto mt-16 flex max-w-7xl flex-wrap justify-between gap-3 border-t border-ivory/10 px-5 py-6 text-xs text-ivory/50 md:px-8">
-        <span>© {new Date().getFullYear()} Skilltopia. All rights reserved.</span>
-        <span>An educational initiative for schools.</span>
-      </div>
-
-      <motion.div
-        className="display pointer-events-none flex select-none justify-center overflow-hidden px-2 text-[clamp(4rem,20.5vw,22rem)] font-light leading-[0.78] text-ivory/[0.09]"
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.05 }}
-        aria-hidden
-      >
-        {letters.map((c, i) => (
-          <motion.span
-            key={i}
-            className={i >= 5 ? 'italic' : ''}
-            variants={{
-              hidden: { y: '35%', opacity: 0 },
-              show: { y: '8%', opacity: 1, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: i * 0.04 } },
-            }}
-          >
-            {c}
-          </motion.span>
-        ))}
-      </motion.div>
-    </footer>
+    <StickerSlapFooter
+      wordmark="skilltopia"
+      homeHref="#top"
+      navLabel="quiz"
+      navHref="#quiz"
+      chatHref="#enquire"
+      chatLabel="partner with us"
+      jobsLabel="explore"
+      jobs={NAV_LINKS.map((l) => ({ title: l.label.toLowerCase(), href: `#${l.id}` }))}
+      officeLabel="for schools"
+      address={['hosted on your campus', 'written & stage rounds']}
+      mapLabel="How it works"
+      mapHref="#process"
+      contactLabel="get in touch"
+      email={CONTACT_EMAIL || 'hello@skilltopia.in'}
+      copiedLabel="copied! talk soon"
+      note="*an educational initiative for schools — built to spark curiosity."
+      socials={[]}
+      stickers={[
+        { kind: 'burst', text: 'quiz!' },
+        'smiley',
+        'heart',
+        'daisy',
+        { kind: 'bubble', text: 'hi!' },
+        'bolt',
+      ]}
+      credits={[
+        { role: 'initiative', name: 'skilltopia for schools' },
+        { role: 'format', name: 'written & stage rounds' },
+        { role: 'stickers', name: 'drag, throw & double-click' },
+      ]}
+      height="86svh"
+      wordmarkMaxHeight="42svh"
+      paper="#faf8f3"
+      panel="#29243f"
+      ink="#17132a"
+      cream="#faf8f3"
+      accent="#c9a45c"
+      fontSans="'Manrope Variable', ui-sans-serif, system-ui, sans-serif"
+    />
   )
 }
