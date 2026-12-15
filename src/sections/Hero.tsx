@@ -71,11 +71,11 @@ const CARDS: CardItem[] = [
     num: '04',
     tag: 'Stage 03 · Buzzer',
     name: 'Rapid Fire',
-    meta: ['On stage', 'Timed'],
+    meta: ['On stage', 'Buzzer'],
     blurb: 'Quick-thinking buzzer rounds on stage where nerve, timing, and teamwork decide the leaders.',
     facts: [
       ['Format', 'Live buzzer round'],
-      ['Pace', '20-second clock'],
+      ['Pace', 'Quick-fire stage'],
       ['Skill', 'Speed & composure'],
     ],
     image: 'https://images.unsplash.com/photo-1453090927415-5f45085b65c0?auto=format&fit=crop&w=900&q=80',

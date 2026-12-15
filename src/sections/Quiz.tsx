@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, LayoutGroup, animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
-import { Check, RotateCcw, Timer, X, ArrowRight, Play } from 'lucide-react'
+import { Check, RotateCcw, X, ArrowRight, Play } from 'lucide-react'
 import { QUIZ } from '../lib/content'
 import { Button, Eyebrow, Mascot, MaskWords } from '../components/ui'
 
-const SECONDS = 20
 const LETTERS = ['A', 'B', 'C', 'D']
 const EXPO = [0.19, 1, 0.22, 1] as const
 type Phase = 'intro' | 'play' | 'done'
@@ -28,24 +27,6 @@ function Burst() {
   )
 }
 
-function TimerRing({ left }: { left: number }) {
-  const pct = left / SECONDS
-  return (
-    <div className="relative grid h-14 w-14 place-items-center" role="timer" aria-label={`${left} seconds left`}>
-      <svg viewBox="0 0 48 48" className="absolute inset-0 -rotate-90">
-        <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" strokeOpacity="0.12" strokeWidth="3" />
-        <motion.circle
-          cx="24" cy="24" r="21" fill="none" strokeWidth="3" strokeLinecap="round"
-          stroke={left <= 5 ? '#b3261e' : '#503477'}
-          animate={{ pathLength: pct }}
-          transition={{ duration: 1, ease: 'linear' }}
-        />
-      </svg>
-      <span className={`text-sm font-bold tabular-nums ${left <= 5 ? 'text-[#b3261e]' : ''}`}>{left}</span>
-    </div>
-  )
-}
-
 function Score({ score }: { score: number }) {
   const v = useMotionValue(0)
   const shown = useTransform(v, (n) => Math.round(n))
@@ -61,25 +42,12 @@ export function Quiz() {
   const [phase, setPhase] = useState<Phase>('intro')
   const [idx, setIdx] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
-  const [timedOut, setTimedOut] = useState(false)
   const [score, setScore] = useState(0)
-  const [left, setLeft] = useState(SECONDS)
   const [answers, setAnswers] = useState<boolean[]>([])
   const cardRef = useRef<HTMLDivElement>(null)
 
   const q = QUIZ[idx]
-  const answered = picked !== null || timedOut
-
-  useEffect(() => {
-    if (phase !== 'play' || answered) return
-    if (left <= 0) {
-      setTimedOut(true)
-      setAnswers((a) => [...a, false])
-      return
-    }
-    const t = setTimeout(() => setLeft((l) => l - 1), 1000)
-    return () => clearTimeout(t)
-  }, [phase, answered, left])
+  const answered = picked !== null
 
   const choose = useCallback(
     (i: number) => {
@@ -99,17 +67,13 @@ export function Quiz() {
     }
     setIdx((i) => i + 1)
     setPicked(null)
-    setTimedOut(false)
-    setLeft(SECONDS)
   }, [idx])
 
   const start = () => {
     setIdx(0)
     setPicked(null)
-    setTimedOut(false)
     setScore(0)
     setAnswers([])
-    setLeft(SECONDS)
     setPhase('play')
     requestAnimationFrame(() => cardRef.current?.focus({ preventScroll: true }))
   }
@@ -142,7 +106,7 @@ export function Quiz() {
           <Eyebrow tone="royal">Interactive sample</Eyebrow>
           <MaskWords text="Step up to the buzzer." className="display mt-6 text-[clamp(2.8rem,6vw,5.4rem)] font-light" />
           <p className="mt-6 max-w-md text-lg leading-relaxed text-violet/75">
-            A taste of the Skilltopia experience — six questions, twenty seconds each. Use your mouse, or press <span className="whitespace-nowrap"><kbd className="rounded bg-ivory px-1.5 py-0.5 text-sm font-semibold">1</kbd>–<kbd className="rounded bg-ivory px-1.5 py-0.5 text-sm font-semibold">4</kbd></span>.
+            A taste of the Skilltopia experience — six questions with instant feedback. Use your mouse, or press <span className="whitespace-nowrap"><kbd className="rounded bg-ivory px-1.5 py-0.5 text-sm font-semibold">1</kbd>–<kbd className="rounded bg-ivory px-1.5 py-0.5 text-sm font-semibold">4</kbd></span>.
           </p>
           <p className="mt-4 text-sm text-violet/55">Sample questions for illustration only.</p>
           {phase !== 'intro' && (
@@ -165,7 +129,7 @@ export function Quiz() {
           className="relative min-h-[520px] overflow-hidden rounded-[2rem] bg-ivory p-6 shadow-[0_40px_80px_-40px_rgba(41,36,63,.35)] ring-1 ring-violet/5 outline-none md:p-10"
         >
           <div className="sr-only" aria-live="polite">
-            {answered && phase === 'play' ? (timedOut ? `Time’s up. The answer was ${q.options[q.answer]}.` : picked === q.answer ? 'Correct!' : `Not quite. The answer was ${q.options[q.answer]}.`) : ''}
+            {answered && phase === 'play' ? (picked === q.answer ? 'Correct!' : `Not quite. The answer was ${q.options[q.answer]}.`) : ''}
           </div>
           <AnimatePresence mode="wait">
             {phase === 'intro' && (
@@ -179,7 +143,7 @@ export function Quiz() {
                   </button>
                 </div>
                 <p className="display text-3xl">Press the buzzer to begin</p>
-                <p className="mt-3 text-violet/60">{QUIZ.length} questions · {SECONDS}s each · instant feedback</p>
+                <p className="mt-3 text-violet/60">{QUIZ.length} questions · instant feedback</p>
               </motion.div>
             )}
 
@@ -197,25 +161,6 @@ export function Quiz() {
                     <span className="eyebrow text-royal">{q.category}</span>
                     <p className="mt-1 text-sm font-medium text-violet/50">Question {idx + 1} of {QUIZ.length}</p>
                   </div>
-                  <div className="flex items-center gap-2 text-violet">
-                    <Timer size={16} className={left <= 5 && !answered ? 'text-amber-600' : 'text-violet/40'} />
-                    <TimerRing left={left} />
-                  </div>
-                </div>
-                <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-violet/10" aria-hidden>
-                  <motion.div
-                    className={`h-full rounded-full transition-colors duration-300 ${
-                      left <= 5 && !answered ? 'bg-amber-500' : 'bg-gold'
-                    }`}
-                    animate={{
-                      width: `${(left / SECONDS) * 100}%`,
-                      opacity: left <= 5 && !answered && !reduce ? [1, 0.55, 1] : 1,
-                    }}
-                    transition={{
-                      width: { duration: 0.95, ease: 'linear' },
-                      opacity: { duration: 0.7, repeat: left <= 5 && !answered && !reduce ? Infinity : 0 },
-                    }}
-                  />
                 </div>
                 <h3 className="display mt-8 text-[clamp(1.7rem,3.2vw,2.6rem)] font-normal !leading-[1.1] !tracking-[-0.02em]">{q.question}</h3>
                 <LayoutGroup>
@@ -255,7 +200,7 @@ export function Quiz() {
                       <motion.div layout initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.5, ease: EXPO }} className="overflow-hidden">
                         <div className="mt-6 flex flex-col gap-5 rounded-2xl bg-violet p-5 text-ivory sm:flex-row sm:items-center sm:justify-between">
                           <div>
-                            <p className="eyebrow text-gold">{timedOut ? 'Time’s up' : picked === q.answer ? 'Correct!' : 'Not quite'}</p>
+                            <p className="eyebrow text-gold">{picked === q.answer ? 'Correct!' : 'Not quite'}</p>
                             <p className="mt-2 text-sm leading-relaxed text-ivory/80">{q.fact}</p>
                           </div>
                           <button onClick={next} className="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-ink transition-transform hover:scale-105 sm:self-auto">
