@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { LogoMark } from './ui'
 
 const WORD = 'SKILLTOPIA'.split('')
 const DURATION_MS = 1250
@@ -108,12 +107,12 @@ export function Loader({ onDone }: { onDone: () => void }) {
         className="relative flex flex-col items-center px-6 text-center"
       >
         <motion.div
-          initial={{ scale: 0.6, opacity: 0, rotate: -25 }}
-          animate={{ scale: 1, opacity: 1, rotate: 0 }}
-          transition={{ duration: 0.65, ease: EASE }}
-          className="mb-5"
+          initial={{ scale: 0.75, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.55, ease: EASE }}
+          className="mb-6"
         >
-          <LogoMark size={44} />
+          <div className="sk-uiverse-loader" aria-hidden />
         </motion.div>
 
         <div className="display flex text-[clamp(1.75rem,5.2vw,4.2rem)] font-light text-ivory" aria-hidden>
