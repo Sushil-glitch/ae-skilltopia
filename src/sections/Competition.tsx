@@ -3,27 +3,17 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Info } from 'lucide-react'
 import { COMPETITION } from '../lib/content'
-import { Eyebrow, MaskWords, Tilt } from '../components/ui'
+import { Eyebrow, MaskWords } from '../components/ui'
 
 gsap.registerPlugin(ScrollTrigger)
-
-const GLYPHS: Record<string, string> = {
-  pen: 'M14 86 L70 30 L86 46 L30 102 L12 106 Z M62 38 L78 54',
-  grid: 'M14 14 H50 V50 H14 Z M64 14 H100 V50 H64 Z M14 64 H50 V100 H14 Z M64 64 H100 V100 H64 Z',
-  bolt: 'M62 8 L22 64 H54 L46 106 L92 44 H58 Z',
-  crown: 'M12 86 L20 30 L42 56 L57 20 L72 56 L94 30 L102 86 Z M12 100 H102',
-}
 
 function StageCard({ s, i }: { s: (typeof COMPETITION.stages)[number]; i: number }) {
   return (
     <article className="group relative flex h-full min-h-[420px] w-full shrink-0 flex-col justify-between overflow-hidden rounded-[2rem] bg-ivory/[0.04] p-7 ring-1 ring-ivory/10 transition-colors duration-500 hover:bg-royal/40 md:p-9 lg:w-[min(32vw,440px)]">
       <div className="flex items-start justify-between">
         <span className="eyebrow text-gold">{s.kicker}</span>
-        <svg viewBox="0 0 114 114" className="h-20 w-20 text-gold" aria-hidden>
-          <path d={GLYPHS[s.glyph]} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" pathLength={1} className="stage-glyph [stroke-dasharray:1] [stroke-dashoffset:0]" />
-        </svg>
+        <span className="display text-2xl font-light text-ivory/30">0{i + 1}</span>
       </div>
-      <span className="display pointer-events-none absolute -bottom-10 -right-2 text-[12rem] font-light text-ivory/[0.05] transition-transform duration-700 group-hover:-translate-y-4">0{i + 1}</span>
       <div className="relative">
         <h3 className="display text-4xl font-normal text-ivory md:text-5xl">{s.title}</h3>
         <p className="mt-4 max-w-sm leading-relaxed text-mist">{s.body}</p>
@@ -57,19 +47,12 @@ export function Competition() {
           },
         })
         gsap.utils.toArray<HTMLElement>('.stage').forEach((card) => {
-          gsap.from(card.querySelector('.stage-glyph'), {
-            strokeDashoffset: 1,
-            duration: 1.4,
-            ease: 'power2.out',
-            scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left 85%' },
-          })
-          gsap.from(card, { rotationY: -38, z: -220, transformPerspective: 1400, transformOrigin: '0% 50%', ease: 'none', scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'left 55%', scrub: true } })
+          gsap.from(card, { rotationY: -24, z: -140, transformPerspective: 1400, transformOrigin: '0% 50%', ease: 'none', scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'left 55%', scrub: true } })
         })
       })
       mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
         gsap.utils.toArray<HTMLElement>('.stage').forEach((card) => {
-          gsap.from(card, { rotationX: 35, y: 60, opacity: 0, transformPerspective: 1000, transformOrigin: '50% 0%', duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 85%' } })
-          gsap.from(card.querySelector('.stage-glyph'), { strokeDashoffset: 1, duration: 1.4, scrollTrigger: { trigger: card, start: 'top 75%' } })
+          gsap.from(card, { y: 40, opacity: 0, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: card, start: 'top 85%' } })
         })
       })
     }, section)
@@ -97,9 +80,7 @@ export function Competition() {
         </div>
         {COMPETITION.stages.map((s, i) => (
           <div key={s.title} className="stage lg:h-[62vh]">
-            <Tilt max={7} className="h-full">
-              <StageCard s={s} i={i} />
-            </Tilt>
+            <StageCard s={s} i={i} />
           </div>
         ))}
       </div>

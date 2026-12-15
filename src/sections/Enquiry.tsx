@@ -1,14 +1,14 @@
 import { useId, useRef, useState, type ReactNode } from 'react'
-import { AlertCircle, CalendarCheck, Loader2, Mail, PhoneCall, Send, Trophy } from 'lucide-react'
+import { AlertCircle, Loader2, Mail, Send } from 'lucide-react'
 import { Button, Eyebrow, MaskWords } from '../components/ui'
 import { CONTACT_EMAIL, EMPTY_ENQUIRY, EnquiryError, submitEnquiry, validateEnquiry, type Enquiry as Data, type EnquiryErrors } from '../lib/enquiry'
 
 const ROLES = ['Principal', 'Vice principal', 'Teacher', 'Coordinator', 'Management / Trustee', 'Other']
 const GRADES = ['Primary (1–5)', 'Middle (6–8)', 'Secondary (9–10)', 'Senior (11–12)']
 const HIGHLIGHTS = [
-  { icon: PhoneCall, title: 'Quick intro call', desc: 'A 15-minute chat to understand your school’s goals.' },
-  { icon: CalendarCheck, title: 'Tailored schedule', desc: 'Rounds and grade bands planned around your timetable.' },
-  { icon: Trophy, title: 'Hosted on campus', desc: 'End-to-end execution by the Skilltopia team.' },
+  { step: '01', title: 'Quick intro call', desc: 'A 15-minute chat to understand your school’s goals.' },
+  { step: '02', title: 'Tailored schedule', desc: 'Rounds and grade bands planned around your timetable.' },
+  { step: '03', title: 'Hosted on campus', desc: 'End-to-end execution by the Skilltopia team.' },
 ]
 
 type Status = { kind: 'idle' | 'sending' | 'sent' } | { kind: 'error'; message: string; notConfigured: boolean }
@@ -86,11 +86,9 @@ export function Enquiry() {
             Tell us a little about your school. Our team will get in touch to understand your goals and plan a competition that fits your calendar.
           </p>
           <div className="mt-8 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-            {HIGHLIGHTS.map(({ icon: Icon, title, desc }) => (
+            {HIGHLIGHTS.map(({ step, title, desc }) => (
               <div key={title} className="flex items-start gap-3.5 rounded-2xl border border-ivory/10 bg-ink/25 p-4 backdrop-blur-sm">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gold/15 text-gold">
-                  <Icon size={17} />
-                </span>
+                <span className="eyebrow mt-0.5 text-xs text-gold">{step}</span>
                 <div>
                   <p className="text-sm font-semibold text-ivory">{title}</p>
                   <p className="mt-0.5 text-xs leading-relaxed text-lavender/75">{desc}</p>
