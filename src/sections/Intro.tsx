@@ -76,7 +76,7 @@ export function Intro() {
   const words = MANIFESTO.split(' ')
 
   return (
-    <section id="about" className="relative overflow-hidden rounded-t-[2.5rem] bg-ivory py-24 text-violet md:rounded-t-[4rem] md:py-36">
+    <section id="about" className="relative overflow-hidden rounded-t-[2.5rem] bg-ivory py-16 text-violet md:rounded-t-[3.5rem] md:py-24">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-[220px_1fr] md:px-8">
         <div className="md:pt-3">
           <Eyebrow tone="royal">Introducing Skilltopia</Eyebrow>
@@ -89,9 +89,8 @@ export function Intro() {
           </p>
         </div>
       </div>
-      <div className="mt-20 space-y-2 md:mt-28">
+      <div className="mt-14 md:mt-16">
         <VelocityRow base={-2.2}>{VALUES}</VelocityRow>
-        <VelocityRow base={2.2}>{[...VALUES].reverse()}</VelocityRow>
       </div>
     </section>
   )

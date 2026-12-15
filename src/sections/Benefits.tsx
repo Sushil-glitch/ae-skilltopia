@@ -17,10 +17,10 @@ function Card({ i, n, item, progress }: { i: number; n: number; item: { title: s
   const z = useTransform(progress, [i / n, 1], [0, -(n - i) * 40])
 
   return (
-    <div className="sticky h-[62vh] min-h-[340px] max-h-[520px]" style={{ top: `calc(6.5rem + ${i * 1.6}rem)` }}>
+    <div className="sticky h-[44vh] min-h-[260px] max-h-[360px]" style={{ top: `calc(6.5rem + ${i * 1.4}rem)` }}>
       <motion.article
         style={{ scale, rotateX, z, transformPerspective: 1200 }}
-        className={`relative flex h-[calc(100%-2rem)] origin-top flex-col justify-between overflow-hidden rounded-[2rem] p-7 shadow-[0_-20px_60px_-30px_rgba(0,0,0,.6)] md:p-10 ${THEMES[i % THEMES.length]}`}
+        className={`relative flex h-[calc(100%-1.5rem)] origin-top flex-col justify-between overflow-hidden rounded-[2rem] p-7 shadow-[0_-20px_60px_-30px_rgba(0,0,0,.5)] md:p-9 ${THEMES[i % THEMES.length]}`}
       >
         <div className="flex items-start justify-between">
           <span className="eyebrow opacity-70">Benefit 0{i + 1}</span>
@@ -41,7 +41,7 @@ export function Benefits() {
   const items = BENEFITS[aud]
 
   return (
-    <section id="benefits" className="grain relative bg-ink py-24 text-ivory md:py-36">
+    <section id="benefits" className="grain relative bg-ink py-16 text-ivory md:py-24">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[0.85fr_1.15fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow>Why it matters</Eyebrow>

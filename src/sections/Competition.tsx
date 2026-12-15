@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 function StageCard({ s, i }: { s: (typeof COMPETITION.stages)[number]; i: number }) {
   return (
-    <article className="group relative flex h-full min-h-[420px] w-full shrink-0 flex-col justify-between overflow-hidden rounded-[2rem] bg-ivory/[0.04] p-7 ring-1 ring-ivory/10 transition-colors duration-500 hover:bg-royal/40 md:p-9 lg:w-[min(32vw,440px)]">
+    <article className="group relative flex h-full min-h-[320px] w-full shrink-0 flex-col justify-between overflow-hidden rounded-[2rem] bg-ivory/[0.04] p-7 ring-1 ring-ivory/10 transition-colors duration-500 hover:bg-royal/50 md:p-8 lg:w-[min(30vw,410px)]">
       <div className="flex items-start justify-between">
         <span className="eyebrow text-gold">{s.kicker}</span>
         <span className="display text-2xl font-light text-ivory/30">0{i + 1}</span>
@@ -61,7 +61,7 @@ export function Competition() {
 
   return (
     <section ref={section} id="competition" className="grain relative overflow-hidden bg-violet text-ivory lg:h-screen">
-      <div ref={track} className="relative flex flex-col gap-6 px-5 py-24 md:px-8 lg:h-full lg:w-max lg:flex-row lg:items-center lg:gap-8 lg:py-0 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-[10vw]">
+      <div ref={track} className="relative flex flex-col gap-5 px-5 py-16 md:px-8 lg:h-full lg:w-max lg:flex-row lg:items-center lg:gap-7 lg:py-0 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-[8vw]">
         <div className="flex shrink-0 flex-col justify-center lg:w-[min(44vw,620px)] lg:pr-10">
           <Eyebrow>Featured competition</Eyebrow>
           <MaskWords text={COMPETITION.title} className="display mt-6 text-[clamp(2.8rem,6vw,5.6rem)] font-light" />

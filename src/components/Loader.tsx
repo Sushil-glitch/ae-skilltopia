@@ -78,7 +78,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(45% 45% at 50% 50%, rgba(107, 74, 154, 0.25), transparent 70%), radial-gradient(25% 25% at 50% 50%, rgba(201, 164, 92, 0.1), transparent 70%)',
+            'radial-gradient(45% 45% at 50% 50%, rgba(44, 91, 75, 0.28), transparent 70%), radial-gradient(25% 25% at 50% 50%, rgba(212, 148, 76, 0.12), transparent 70%)',
         }}
         aria-hidden
       />

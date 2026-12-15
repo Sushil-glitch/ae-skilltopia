@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { animate, motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
-import { Button, Mascot } from '../components/ui'
+import { Button } from '../components/ui'
 import StickerSlapFooter from '../components/ui/sticker-slap-footer'
 import { NAV_LINKS } from '../lib/content'
 import { CONTACT_EMAIL } from '../lib/enquiry'
@@ -38,21 +38,20 @@ export function FinalCTA() {
   )
 
   return (
-    <section ref={ref} onPointerMove={move} className="grain relative overflow-hidden bg-ink py-28 md:py-40" aria-label="Get started">
+    <section ref={ref} onPointerMove={move} className="grain relative overflow-hidden bg-ink py-16 md:py-24" aria-label="Get started">
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
         <div className="relative select-none" aria-hidden>
-          <Text className="text-transparent [-webkit-text-stroke:1px_rgba(237,230,247,.22)]" />
+          <Text className="text-transparent [-webkit-text-stroke:1px_rgba(249,246,239,.22)]" />
           <motion.div className="absolute inset-0" style={{ WebkitMaskImage: reduce ? undefined : mask, maskImage: reduce ? undefined : mask }}>
             <Text className="gold-text" />
           </motion.div>
         </div>
         <h2 className="sr-only">Ready when your students are.</h2>
-        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease: EXPO }} className="mt-12 flex flex-col items-center gap-6 text-center">
+        <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease: EXPO }} className="mt-10 flex flex-col items-center gap-5 text-center">
           <p className="max-w-md text-lg text-mist">Give your students a stage to discover what they’re capable of.</p>
           <Button href="#enquire" className="!px-8 !py-4 text-base">Start a partnership</Button>
         </motion.div>
       </div>
-      <Mascot className="absolute -bottom-4 right-4 hidden h-56 w-auto md:block lg:right-16" />
     </section>
   )
 }
@@ -94,11 +93,11 @@ export function Footer() {
       credits={[]}
       height="auto"
       wordmarkMaxHeight="28svh"
-      paper="#17132a"
-      panel="#29243f"
-      ink="#17132a"
-      cream="#faf8f3"
-      accent="#c9a45c"
+      paper="#0f1f1a"
+      panel="#172d25"
+      ink="#0f1f1a"
+      cream="#f9f6ef"
+      accent="#d4944c"
       fontSans="'Manrope Variable', ui-sans-serif, system-ui, sans-serif"
     />
   )

@@ -4,15 +4,15 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #17132a;
-  --color-violet: #29243f;
-  --color-royal: #503477;
-  --color-plum: #6b4a9a;
-  --color-gold: #c9a45c;
-  --color-gold-soft: #e6cd96;
-  --color-ivory: #faf8f3;
-  --color-lavender: #ede6f7;
-  --color-mist: #b9aecf;
+  --color-ink: #0f1f1a;
+  --color-violet: #172d25;
+  --color-royal: #1f4236;
+  --color-plum: #2c5b4b;
+  --color-gold: #d4944c;
+  --color-gold-soft: #ecc189;
+  --color-ivory: #f9f6ef;
+  --color-lavender: #ebe6da;
+  --color-mist: #b7c6be;
 
   --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
   --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
@@ -75,7 +75,7 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   .gold-text {
-    background: linear-gradient(100deg, #b8904a 0%, #f1dcaa 45%, #c9a45c 60%, #8f6d33 100%);
+    background: linear-gradient(100deg, #b87734 0%, #ecc189 45%, #d4944c 60%, #8f5c24 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -102,7 +102,7 @@
   .sk-uiverse-loader {
     width: 70px;
     height: 70px;
-    background: linear-gradient(135deg, #ecd49a 0%, var(--color-gold) 60%, #8f6d33 100%);
+    background: linear-gradient(135deg, #ecc189 0%, var(--color-gold) 60%, #8f5c24 100%);
     border-radius: 50px;
     -webkit-mask:
       radial-gradient(circle 31px at 50% calc(100% + 13px), #000 95%, #0000) top 4px left 50%,

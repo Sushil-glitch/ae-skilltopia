@@ -76,8 +76,8 @@ export function Enquiry() {
     : ''
 
   return (
-    <section id="enquire" className="relative bg-royal py-16 text-ivory md:py-24">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_15%_20%,rgba(201,164,92,.18),transparent_60%)]" />
+    <section id="enquire" className="relative bg-royal py-14 text-ivory md:py-20">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_15%_20%,rgba(212,148,76,.16),transparent_60%)]" />
       <div className="relative mx-auto grid max-w-7xl items-start gap-10 px-5 md:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
         <div>
           <Eyebrow>School partnerships</Eyebrow>

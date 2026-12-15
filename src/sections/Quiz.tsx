@@ -99,16 +99,15 @@ export function Quiz() {
     score === QUIZ.length ? 'A perfect round. That’s finalist energy.' : score >= QUIZ.length - 2 ? 'Sharp thinking — you’d go far on stage.' : score >= 2 ? 'Solid start. Every round makes you quicker.' : 'Every champion starts somewhere. Go again?'
 
   return (
-    <section id="quiz" className="relative overflow-hidden bg-lavender py-24 text-violet md:py-36">
+    <section id="quiz" className="relative overflow-hidden bg-lavender py-16 text-violet md:py-24">
       <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-royal/10 blur-3xl" />
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-5 md:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow tone="royal">Interactive sample</Eyebrow>
-          <MaskWords text="Step up to the buzzer." className="display mt-6 text-[clamp(2.8rem,6vw,5.4rem)] font-light" />
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-violet/75">
+          <MaskWords text="Step up to the buzzer." className="display mt-5 text-[clamp(2.6rem,5.4vw,4.8rem)] font-light" />
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-violet/75">
             A taste of the Skilltopia experience — six questions with instant feedback. Use your mouse, or press <span className="whitespace-nowrap"><kbd className="rounded bg-ivory px-1.5 py-0.5 text-sm font-semibold">1</kbd>–<kbd className="rounded bg-ivory px-1.5 py-0.5 text-sm font-semibold">4</kbd></span>.
           </p>
-          <p className="mt-4 text-sm text-violet/55">Sample questions for illustration only.</p>
           {phase !== 'intro' && (
             <ol className="mt-10 flex gap-2" aria-label="Progress">
               {QUIZ.map((_, i) => (
@@ -126,14 +125,14 @@ export function Quiz() {
         <motion.div
           ref={cardRef}
           tabIndex={-1}
-          className="relative min-h-[520px] overflow-hidden rounded-[2rem] bg-ivory p-6 shadow-[0_40px_80px_-40px_rgba(41,36,63,.35)] ring-1 ring-violet/5 outline-none md:p-10"
+          className="relative min-h-[420px] overflow-hidden rounded-[2rem] bg-ivory p-6 shadow-[0_40px_80px_-40px_rgba(15,31,26,.28)] ring-1 ring-violet/5 outline-none md:p-8"
         >
           <div className="sr-only" aria-live="polite">
             {answered && phase === 'play' ? (picked === q.answer ? 'Correct!' : `Not quite. The answer was ${q.options[q.answer]}.`) : ''}
           </div>
           <AnimatePresence mode="wait">
             {phase === 'intro' && (
-              <motion.div key="intro" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -20 }} className="flex min-h-[440px] flex-col items-center justify-center text-center">
+              <motion.div key="intro" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -20 }} className="flex min-h-[360px] flex-col items-center justify-center text-center">
                 <div className="relative mb-8 grid h-36 w-36 place-items-center">
                   {!reduce && [0, 1, 2].map((r) => (
                     <motion.span key={r} className="absolute inset-0 rounded-full border border-royal/30" animate={{ scale: [1, 1.7], opacity: [0.6, 0] }} transition={{ duration: 2.4, repeat: Infinity, delay: r * 0.8, ease: 'easeOut' }} />
