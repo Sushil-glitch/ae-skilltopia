@@ -81,10 +81,12 @@ export function Footer() {
       fontDisplay="'Fraunces Variable', Georgia, serif"
       socials={[]}
       stickers={[
-        { kind: 'burst', text: 'quiz!', x: 14, y: 16, size: 7.2, rotate: -10 },
-        { kind: 'bulb', x: 37, y: 13, size: 6.4, rotate: 7 },
-        { kind: 'bolt', x: 63, y: 13, size: 6.2, rotate: -7 },
-        { kind: 'trophy', x: 86, y: 16, size: 7.0, rotate: 10 },
+        { kind: 'burst', text: 'quiz!', x: 25, y: 66, size: 8.5, rotate: -14 },
+        { kind: 'bulb', x: 38, y: 34, size: 7.8, rotate: 10 },
+        { kind: 'bolt', x: 50, y: 62, size: 7.5, rotate: -8 },
+        { kind: 'daisy', x: 60, y: 30, size: 8.2, rotate: 12 },
+        { kind: 'bubble', text: 'think!', x: 68, y: 66, size: 8.5, rotate: -6 },
+        { kind: 'trophy', x: 76, y: 38, size: 8.0, rotate: 11 },
       ]}
       credits={[]}
       height="auto"
