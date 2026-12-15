@@ -202,7 +202,8 @@ export function Hero({ ready }: { ready: boolean }) {
                   src={c.image}
                   alt=""
                   className="sk-card__img"
-                  loading={i === 0 ? 'eager' : 'lazy'}
+                  loading="eager"
+                  decoding="async"
                   onError={(e) => {
                     if (e.currentTarget.src !== c.fallback) e.currentTarget.src = c.fallback
                   }}

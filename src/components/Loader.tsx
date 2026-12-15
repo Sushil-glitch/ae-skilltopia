@@ -28,16 +28,29 @@ export function Loader({ onDone }: { onDone: () => void }) {
     const start = performance.now()
     let waitTimer: ReturnType<typeof setTimeout> | undefined
 
+    const waitForImages = () =>
+      Promise.all(
+        Array.from(document.images).map((img) =>
+          img.complete
+            ? Promise.resolve()
+            : new Promise<void>((resolve) => {
+                img.addEventListener('load', () => resolve(), { once: true })
+                img.addEventListener('error', () => resolve(), { once: true })
+              }),
+        ),
+      )
+
     const ready = Promise.all([
       document.fonts?.ready ?? Promise.resolve(),
       document.readyState === 'complete' ? Promise.resolve() : new Promise((r) => window.addEventListener('load', r, { once: true })),
+      waitForImages(),
     ])
     ready.then(() => {
       const wait = Math.max(0, DURATION_MS - (performance.now() - start))
       waitTimer = setTimeout(finish, wait)
     })
 
-    const fallback = setTimeout(finish, DURATION_MS + 350)
+    const fallback = setTimeout(finish, 2500)
     const onKey = () => finish()
     window.addEventListener('keydown', onKey, { once: true })
 
