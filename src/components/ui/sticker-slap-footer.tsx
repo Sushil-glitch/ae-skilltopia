@@ -282,11 +282,11 @@ const CSS =
   ".ssf-chat svg{width:24px;height:24px}" +
   ".ssf-chat:hover{transform:rotate(-14deg) scale(1.12)}" +
   ".ssf-panel{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;overflow:hidden;overflow:clip;border-radius:clamp(14px,1.8cqw,24px);background:var(--ssf-panel);color:var(--ssf-cream);transform-origin:50% 100%}" +
-  ".ssf-cols{position:relative;z-index:2;display:grid;grid-template-columns:repeat(var(--ssf-n,3),minmax(0,1fr));gap:clamp(20px,2.5cqw,36px) clamp(16px,2.4cqw,36px);padding:clamp(24px,3.4cqw,44px) clamp(20px,2.5cqw,36px) clamp(16px,2cqw,28px)}" +
+  ".ssf-cols{position:relative;z-index:2;display:grid;grid-template-columns:repeat(var(--ssf-n,3),minmax(0,1fr));gap:clamp(28px,3.4cqw,48px) clamp(24px,3.8cqw,56px);padding:clamp(32px,4.5cqw,56px) clamp(24px,3.6cqw,48px) clamp(24px,3cqw,40px)}" +
   ".ssf-col{display:flex;flex-direction:column;align-items:flex-start;min-width:0}" +
-  ".ssf-tag{display:inline-block;margin-bottom:clamp(14px,1.6cqw,22px);padding:.28em .72em .32em;border-radius:999px;background:var(--ssf-cream);color:var(--ssf-ink);font-size:clamp(12px,1.05cqw,14px);font-weight:600;line-height:1.2;letter-spacing:-.005em}" +
-  ".ssf-big{font-size:clamp(19px,2.1cqw,30px);font-weight:800;line-height:1.16;letter-spacing:-.022em}" +
-  ".ssf-line{display:block;overflow:hidden;overflow:clip;padding:0 .08em .06em;margin:0 -.08em -.06em}" +
+  ".ssf-tag{display:inline-block;margin-bottom:clamp(16px,2cqw,26px);padding:.3em .78em .34em;border-radius:999px;background:var(--ssf-cream);color:var(--ssf-ink);font-size:clamp(12px,1.05cqw,14px);font-weight:600;line-height:1.2;letter-spacing:-.005em}" +
+  ".ssf-big{font-size:clamp(18px,1.95cqw,28px);font-weight:700;line-height:1.36;letter-spacing:-.02em}" +
+  ".ssf-line{display:block;overflow:hidden;overflow:clip;padding:.08em .08em .1em;margin:0 -.08em}" +
   ".ssf-line>*{display:inline-block}" +
   ".ssf-big a,.ssf-big button{position:relative;text-align:left;transition:color .2s}" +
   ".ssf-big a::after,.ssf-big button::after{content:'';position:absolute;left:0;right:0;bottom:-.02em;height:.09em;border-radius:1em;background:currentColor;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s cubic-bezier(.6,0,.2,1)}" +
@@ -983,7 +983,7 @@ export default function StickerSlapFooter({
             ref={stageRef}
             style={
               wordmarkStyle === "display"
-                ? { paddingTop: "clamp(24px, 4vw, 48px)", marginBottom: "-0.12em" }
+                ? { paddingTop: "clamp(48px, 6vw, 76px)", marginBottom: "-0.1em" }
                 : { marginBottom: round(-((vbH - cutH) / vbW) * 100) + "%" }
             }
           >

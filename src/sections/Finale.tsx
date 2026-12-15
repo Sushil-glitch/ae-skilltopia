@@ -81,10 +81,10 @@ export function Footer() {
       fontDisplay="'Fraunces Variable', Georgia, serif"
       socials={[]}
       stickers={[
-        { kind: 'burst', text: 'quiz!', x: 16, y: 28, size: 7.5, rotate: -10 },
-        { kind: 'bulb', x: 38, y: 22, size: 6.8, rotate: 8 },
-        { kind: 'bolt', x: 64, y: 24, size: 6.5, rotate: -6 },
-        { kind: 'trophy', x: 84, y: 28, size: 7.2, rotate: 9 },
+        { kind: 'burst', text: 'quiz!', x: 14, y: 18, size: 7.2, rotate: -10 },
+        { kind: 'bulb', x: 37, y: 14, size: 6.4, rotate: 7 },
+        { kind: 'bolt', x: 63, y: 14, size: 6.2, rotate: -7 },
+        { kind: 'trophy', x: 86, y: 18, size: 7.0, rotate: 10 },
       ]}
       credits={[
         { role: 'initiative', name: 'skilltopia for schools' },
