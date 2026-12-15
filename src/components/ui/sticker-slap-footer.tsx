@@ -143,7 +143,7 @@ export const stickerSpots = (word: ScriptWord, n: number, seed: number = 0): Spo
 }
 // #endregion
 
-export type StickerKind = "burst" | "smiley" | "heart" | "bubble" | "daisy" | "camera" | "bolt"
+export type StickerKind = "burst" | "smiley" | "heart" | "bubble" | "daisy" | "camera" | "bolt" | "trophy" | "bulb"
 
 export type StickerSpec =
   | StickerKind
@@ -191,6 +191,9 @@ export interface StickerSlapFooterProps {
   cream?: string
   accent?: string
   fontSans?: string
+  showTopBar?: boolean
+  wordmarkStyle?: "script" | "display"
+  fontDisplay?: string
   onStickerMove?: (index: number, x: number, y: number) => void
   className?: string
 }
@@ -216,6 +219,8 @@ const LABELS: Record<StickerKind, string> = {
   daisy: "Daisy sticker",
   camera: "Camera sticker",
   bolt: "Lightning bolt sticker",
+  trophy: "Trophy sticker",
+  bulb: "Idea lightbulb sticker",
 }
 
 const CUT = -1.2
@@ -485,6 +490,43 @@ const stickerArt = (kind: StickerKind, text?: string): { shape: React.ReactNode;
           </>
         ),
       }
+    case "trophy":
+      return {
+        shape: (
+          <>
+            <path d="M34 22H86V50A26 26 0 0 1 34 50Z" />
+            <rect x="52" y="72" width="16" height="18" rx="3" />
+            <rect x="38" y="88" width="44" height="12" rx="5" />
+          </>
+        ),
+        art: (
+          <>
+            <path d="M34 22H86V50A26 26 0 0 1 34 50Z" fill="#c9a45c" />
+            <path d="M34 28H22A10 10 0 0 0 22 48H34M86 28H98A10 10 0 0 1 98 48H86" fill="none" stroke="#c9a45c" strokeWidth="7" strokeLinecap="round" />
+            <rect x="52" y="72" width="16" height="18" rx="2" fill="#b08a42" />
+            <rect x="38" y="88" width="44" height="12" rx="5" fill="#c9a45c" />
+            <path d="M44 32V48" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".55" />
+          </>
+        ),
+      }
+    case "bulb":
+      return {
+        shape: (
+          <>
+            <circle cx="60" cy="48" r="28" />
+            <rect x="46" y="72" width="28" height="22" rx="6" />
+          </>
+        ),
+        art: (
+          <>
+            <circle cx="60" cy="48" r="28" fill="#ecd49a" />
+            <rect x="46" y="72" width="28" height="14" rx="4" fill="#29243f" />
+            <rect x="50" y="86" width="20" height="8" rx="4" fill="#503477" />
+            <path d="M51 44C51 38 69 38 69 44C69 50 60 52 60 58" fill="none" stroke="#17132a" strokeWidth="4" strokeLinecap="round" />
+            <circle cx="60" cy="65" r="2.5" fill="#17132a" />
+          </>
+        ),
+      }
     case "bolt":
     default:
       return {
@@ -565,6 +607,9 @@ export default function StickerSlapFooter({
   cream,
   accent = "#ff6a2b",
   fontSans = "'DM Sans', 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  showTopBar = true,
+  wordmarkStyle = "script",
+  fontDisplay = "'Fraunces Variable', Georgia, serif",
   onStickerMove,
   className = "",
 }: StickerSlapFooterProps) {
@@ -893,33 +938,35 @@ export default function StickerSlapFooter({
     >
       <style>{CSS}</style>
 
-      <div className="ssf-top">
-        {navLabel ? (
-          <a className="ssf-nav" {...linkProps(navHref)}>
-            <svg viewBox="-50 -50 100 100" aria-hidden="true" focusable="false">
-              <path d={starPath(11, 48, 30, 0, 0, 0.3, 7)} fill="currentColor" />
-            </svg>
-            <span>{navLabel}</span>
-          </a>
-        ) : (
-          <span />
-        )}
-        <a className="ssf-logo" {...linkProps(homeHref)} aria-label={wordmark + ", home"}>
-          <svg viewBox={smallVb} aria-hidden="true" focusable="false">
-            <path d={small.main + small.extra.join("")} data-draw="" transform="skewX(-9)" />
-          </svg>
-        </a>
-        {chatHref ? (
-          <a className="ssf-chat" {...linkProps(chatHref)} aria-label={chatLabel || "Message us"}>
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M12 2.6A9.4 9.4 0 0 0 3.9 16.8L2.7 21.3L7.3 20.1A9.4 9.4 0 1 0 12 2.6Z" fill="currentColor" />
-              <path d="M8.6 7.6C9.2 7.2 9.7 7.4 10 8L10.6 9.5C10.8 10 10.5 10.4 10.1 10.8C10.8 12.2 11.8 13.2 13.2 13.9C13.6 13.5 14 13.2 14.5 13.4L16 14C16.6 14.3 16.8 14.8 16.4 15.4C15.7 16.4 14.6 16.8 13.4 16.3C10.6 15.2 8.8 13.4 7.7 10.6C7.2 9.4 7.6 8.3 8.6 7.6Z" fill="var(--ssf-paper)" />
+      {showTopBar && (
+        <div className="ssf-top">
+          {navLabel ? (
+            <a className="ssf-nav" {...linkProps(navHref)}>
+              <svg viewBox="-50 -50 100 100" aria-hidden="true" focusable="false">
+                <path d={starPath(11, 48, 30, 0, 0, 0.3, 7)} fill="currentColor" />
+              </svg>
+              <span>{navLabel}</span>
+            </a>
+          ) : (
+            <span />
+          )}
+          <a className="ssf-logo" {...linkProps(homeHref)} aria-label={wordmark + ", home"}>
+            <svg viewBox={smallVb} aria-hidden="true" focusable="false">
+              <path d={small.main + small.extra.join("")} data-draw="" transform="skewX(-9)" />
             </svg>
           </a>
-        ) : (
-          <span />
-        )}
-      </div>
+          {chatHref ? (
+            <a className="ssf-chat" {...linkProps(chatHref)} aria-label={chatLabel || "Message us"}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 2.6A9.4 9.4 0 0 0 3.9 16.8L2.7 21.3L7.3 20.1A9.4 9.4 0 1 0 12 2.6Z" fill="currentColor" />
+                <path d="M8.6 7.6C9.2 7.2 9.7 7.4 10 8L10.6 9.5C10.8 10 10.5 10.4 10.1 10.8C10.8 12.2 11.8 13.2 13.2 13.9C13.6 13.5 14 13.2 14.5 13.4L16 14C16.6 14.3 16.8 14.8 16.4 15.4C15.7 16.4 14.6 16.8 13.4 16.3C10.6 15.2 8.8 13.4 7.7 10.6C7.2 9.4 7.6 8.3 8.6 7.6Z" fill="var(--ssf-paper)" />
+              </svg>
+            </a>
+          ) : (
+            <span />
+          )}
+        </div>
+      )}
 
       <div className="ssf-panel">
         {cols.length > 0 && (
@@ -930,18 +977,44 @@ export default function StickerSlapFooter({
           </div>
         )}
 
-        <div className="ssf-stage">
-          <div className="ssf-stage-in" ref={stageRef} style={{ marginBottom: round(-((vbH - cutH) / vbW) * 100) + "%" }}>
-            <button type="button" className="ssf-wm-btn" onClick={replay} aria-label={"Write " + wordmark + " again"}>
-              <svg key={run} className="ssf-wm" viewBox={[vbX, vbY, vbW, vbH].map(round).join(" ")} aria-hidden="true" focusable="false">
-                <g transform={"skewX(-9)"}>
-                <path d={word.main} data-draw="" style={{ "--dur": drawDur + "s", "--at": writeAt + "s" } as React.CSSProperties} />
-                {word.extra.map((d, k) => (
-                  <path key={k} d={d} data-draw="" style={{ "--dur": ".28s", "--at": round(writeAt + drawDur + k * 0.16) + "s" } as React.CSSProperties} />
-                ))}
-                </g>
-              </svg>
-            </button>
+        <div className="ssf-stage" style={wordmarkStyle === "display" ? { width: "100%", maxWidth: "1180px" } : undefined}>
+          <div
+            className="ssf-stage-in"
+            ref={stageRef}
+            style={
+              wordmarkStyle === "display"
+                ? { paddingTop: "clamp(24px, 4vw, 48px)", marginBottom: "-0.12em" }
+                : { marginBottom: round(-((vbH - cutH) / vbW) * 100) + "%" }
+            }
+          >
+            {wordmarkStyle === "display" ? (
+              <div
+                style={{
+                  fontFamily: fontDisplay,
+                  fontSize: "clamp(4.2rem, 16.5vw, 15.5rem)",
+                  fontWeight: 300,
+                  lineHeight: 0.85,
+                  letterSpacing: "-0.035em",
+                  textAlign: "center",
+                  color: "var(--ssf-cream)",
+                  userSelect: "none",
+                }}
+              >
+                <span>Skill</span>
+                <em style={{ fontStyle: "italic", color: "var(--ssf-accent)" }}>topia</em>
+              </div>
+            ) : (
+              <button type="button" className="ssf-wm-btn" onClick={replay} aria-label={"Write " + wordmark + " again"}>
+                <svg key={run} className="ssf-wm" viewBox={[vbX, vbY, vbW, vbH].map(round).join(" ")} aria-hidden="true" focusable="false">
+                  <g transform={"skewX(-9)"}>
+                  <path d={word.main} data-draw="" style={{ "--dur": drawDur + "s", "--at": writeAt + "s" } as React.CSSProperties} />
+                  {word.extra.map((d, k) => (
+                    <path key={k} d={d} data-draw="" style={{ "--dur": ".28s", "--at": round(writeAt + drawDur + k * 0.16) + "s" } as React.CSSProperties} />
+                  ))}
+                  </g>
+                </svg>
+              </button>
+            )}
 
             {items.map((s) => (
               <div

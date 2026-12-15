@@ -76,11 +76,20 @@ export function Footer() {
       email={CONTACT_EMAIL || 'hello@skilltopia.in'}
       copiedLabel="copied! talk soon"
       note="*an educational initiative for schools — built to spark curiosity."
+      showTopBar={false}
+      wordmarkStyle="display"
+      fontDisplay="'Fraunces Variable', Georgia, serif"
       socials={[]}
-      stickers={[]}
+      stickers={[
+        { kind: 'burst', text: 'quiz!', x: 16, y: 28, size: 7.5, rotate: -10 },
+        { kind: 'bulb', x: 38, y: 22, size: 6.8, rotate: 8 },
+        { kind: 'bolt', x: 64, y: 24, size: 6.5, rotate: -6 },
+        { kind: 'trophy', x: 84, y: 28, size: 7.2, rotate: 9 },
+      ]}
       credits={[
         { role: 'initiative', name: 'skilltopia for schools' },
         { role: 'format', name: 'written & stage rounds' },
+        { role: 'stickers', name: 'drag or double-click to reset' },
       ]}
       height="auto"
       wordmarkMaxHeight="28svh"
