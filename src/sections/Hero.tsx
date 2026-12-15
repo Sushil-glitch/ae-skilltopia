@@ -160,20 +160,6 @@ export function Hero({ ready }: { ready: boolean }) {
           <p className="sk-lede">
             Skilltopia organises and conducts quiz competitions for schools — giving your students a stage for curiosity, confidence and achievement.
           </p>
-          <div className="sk-actions">
-            <button type="button" className="sk-btn sk-btn--gold" onClick={() => scrollTo('#enquire')}>
-              Host a competition
-              <span className="sk-btn__ic" aria-hidden>
-                <ArrowUpRight size={15} />
-              </span>
-            </button>
-            <button type="button" className="sk-btn sk-btn--line" onClick={() => scrollTo('#quiz')}>
-              Try a sample quiz
-              <span className="sk-btn__ic" aria-hidden>
-                <ArrowUpRight size={15} />
-              </span>
-            </button>
-          </div>
         </div>
       </div>
 
