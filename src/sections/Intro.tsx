@@ -16,7 +16,7 @@ import { Eyebrow } from '../components/ui'
 const HIGHLIGHT = new Set(['quiz', 'competitions', 'question', 'think', 'fast,', 'discover'])
 
 function Word({ w, range, progress }: { w: string; range: [number, number]; progress: MotionValue<number> }) {
-  const opacity = useTransform(progress, range, [0.14, 1])
+  const opacity = useTransform(progress, range, [0.35, 1])
   const key = w.toLowerCase().replace(/[—.]/g, '')
   return (
     <motion.span style={{ opacity }} className={`mr-[0.25em] inline-block ${HIGHLIGHT.has(key) ? 'italic text-gold' : ''}`}>
@@ -72,7 +72,7 @@ function VelocityRow({ base, children }: { base: number; children: string[] }) {
 
 export function Intro() {
   const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.45'] })
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.92', 'center 0.55'] })
   const words = MANIFESTO.split(' ')
 
   return (

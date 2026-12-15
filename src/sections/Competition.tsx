@@ -9,14 +9,14 @@ gsap.registerPlugin(ScrollTrigger)
 
 function StageCard({ s, i }: { s: (typeof COMPETITION.stages)[number]; i: number }) {
   return (
-    <article className="group relative flex h-full min-h-[320px] w-full shrink-0 flex-col justify-between overflow-hidden rounded-[2rem] bg-ivory/[0.04] p-7 ring-1 ring-ivory/10 transition-colors duration-500 hover:bg-royal/50 md:p-8 lg:w-[min(30vw,410px)]">
+    <article className="group relative flex w-full shrink-0 flex-col justify-between gap-8 overflow-hidden rounded-[1.75rem] bg-ivory/[0.04] p-6 ring-1 ring-ivory/10 transition-colors duration-500 hover:bg-royal/50 md:p-7 lg:w-[min(28vw,380px)]">
       <div className="flex items-start justify-between">
         <span className="eyebrow text-gold">{s.kicker}</span>
-        <span className="display text-2xl font-light text-ivory/30">0{i + 1}</span>
+        <span className="display text-2xl font-light text-ivory/35">0{i + 1}</span>
       </div>
       <div className="relative">
-        <h3 className="display text-4xl font-normal text-ivory md:text-5xl">{s.title}</h3>
-        <p className="mt-4 max-w-sm leading-relaxed text-mist">{s.body}</p>
+        <h3 className="display text-3xl font-normal text-ivory md:text-4xl">{s.title}</h3>
+        <p className="mt-3 max-w-sm text-sm leading-relaxed text-mist md:text-base">{s.body}</p>
       </div>
     </article>
   )
@@ -79,7 +79,7 @@ export function Competition() {
           </p>
         </div>
         {COMPETITION.stages.map((s, i) => (
-          <div key={s.title} className="stage lg:h-[62vh]">
+          <div key={s.title} className="stage">
             <StageCard s={s} i={i} />
           </div>
         ))}
