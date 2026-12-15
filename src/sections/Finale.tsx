@@ -81,16 +81,12 @@ export function Footer() {
       fontDisplay="'Fraunces Variable', Georgia, serif"
       socials={[]}
       stickers={[
-        { kind: 'burst', text: 'quiz!', x: 14, y: 18, size: 7.2, rotate: -10 },
-        { kind: 'bulb', x: 37, y: 14, size: 6.4, rotate: 7 },
-        { kind: 'bolt', x: 63, y: 14, size: 6.2, rotate: -7 },
-        { kind: 'trophy', x: 86, y: 18, size: 7.0, rotate: 10 },
+        { kind: 'burst', text: 'quiz!', x: 14, y: 16, size: 7.2, rotate: -10 },
+        { kind: 'bulb', x: 37, y: 13, size: 6.4, rotate: 7 },
+        { kind: 'bolt', x: 63, y: 13, size: 6.2, rotate: -7 },
+        { kind: 'trophy', x: 86, y: 16, size: 7.0, rotate: 10 },
       ]}
-      credits={[
-        { role: 'initiative', name: 'skilltopia for schools' },
-        { role: 'format', name: 'written & stage rounds' },
-        { role: 'stickers', name: 'drag or double-click to reset' },
-      ]}
+      credits={[]}
       height="auto"
       wordmarkMaxHeight="28svh"
       paper="#17132a"

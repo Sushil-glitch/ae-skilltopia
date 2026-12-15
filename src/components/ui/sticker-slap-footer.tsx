@@ -983,7 +983,7 @@ export default function StickerSlapFooter({
             ref={stageRef}
             style={
               wordmarkStyle === "display"
-                ? { paddingTop: "clamp(48px, 6vw, 76px)", marginBottom: "-0.1em" }
+                ? { paddingTop: "clamp(64px, 7vw, 96px)", paddingBottom: "clamp(28px, 4vw, 48px)" }
                 : { marginBottom: round(-((vbH - cutH) / vbW) * 100) + "%" }
             }
           >
@@ -991,10 +991,10 @@ export default function StickerSlapFooter({
               <div
                 style={{
                   fontFamily: fontDisplay,
-                  fontSize: "clamp(4.2rem, 16.5vw, 15.5rem)",
+                  fontSize: "clamp(4.2rem, 15vw, 13.5rem)",
                   fontWeight: 300,
-                  lineHeight: 0.85,
-                  letterSpacing: "-0.035em",
+                  lineHeight: 1,
+                  letterSpacing: "-0.03em",
                   textAlign: "center",
                   color: "var(--ssf-cream)",
                   userSelect: "none",
