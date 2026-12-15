@@ -119,20 +119,26 @@ export function Footer() {
         <span>An educational initiative for schools.</span>
       </div>
 
-      <div className="display pointer-events-none flex select-none justify-center overflow-hidden px-2 text-[clamp(4rem,20.5vw,22rem)] font-light leading-[0.78] text-ivory/[0.06]" aria-hidden>
+      <motion.div
+        className="display pointer-events-none flex select-none justify-center overflow-hidden px-2 text-[clamp(4rem,20.5vw,22rem)] font-light leading-[0.78] text-ivory/[0.09]"
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.05 }}
+        aria-hidden
+      >
         {letters.map((c, i) => (
           <motion.span
             key={i}
             className={i >= 5 ? 'italic' : ''}
-            initial={{ y: '100%' }}
-            whileInView={{ y: '8%' }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2, ease: EXPO, delay: i * 0.05 }}
+            variants={{
+              hidden: { y: '35%', opacity: 0 },
+              show: { y: '8%', opacity: 1, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: i * 0.04 } },
+            }}
           >
             {c}
           </motion.span>
         ))}
-      </div>
+      </motion.div>
     </footer>
   )
 }

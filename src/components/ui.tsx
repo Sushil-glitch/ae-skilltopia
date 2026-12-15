@@ -155,8 +155,7 @@ export function LogoMark({ size = 30 }: { size?: number }) {
 
 export function Eyebrow({ children, tone = 'gold' }: { children: ReactNode; tone?: 'gold' | 'royal' }) {
   return (
-    <div className={`eyebrow flex items-center gap-3 ${tone === 'gold' ? 'text-gold' : 'text-royal'}`}>
-      <span className="h-px w-8 bg-current" />
+    <div className={`eyebrow flex items-center ${tone === 'gold' ? 'text-gold' : 'text-royal'}`}>
       {children}
     </div>
   )
